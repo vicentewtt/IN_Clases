@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Práctica para el examen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hoja de estudio sobria; el enunciado arriba, el desarrollo escondido abajo.
+   IDEA: cuaderno cuadriculado: retícula fina visible y números de tema gigantes como gráfico.
+   COLOUR and TYPE: blanco y negro; azul como acento, rojo solo para "sin solución", amarillo para avisos. Fraunces + IBM Plex Sans.
+   LAYOUT: encabezado asimétrico, columna de lectura de 820px, un punto de entrada por bloque. */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#ffffff;--ink:#121212;--mut:#616161;--line:#e0e0e0;--soft:#fafafa;--grid:#eeeeee;--blue:#1f3fd1;--red:#c62828;--yel:#fff4c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--ink:#f5f5f5;--mut:#9e9e9e;--line:#333333;--soft:#1b1b1b;--grid:#1f1f1f;--blue:#7d93ff;--red:#ff7070;--yel:#3a3311}}
+:root[data-theme="dark"]{--bg:#121212;--ink:#f5f5f5;--mut:#9e9e9e;--line:#333333;--soft:#1b1b1b;--grid:#1f1f1f;--blue:#7d93ff;--red:#ff7070;--yel:#3a3311}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.big,.exn{font-family:Fraunces,Georgia,serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--ink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.kick{font-size:13px;color:var(--mut);margin:0 0 8px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:16px 0 0;max-width:60ch;color:var(--mut)}
+.prog{background:var(--bg);border:1px solid var(--ink);padding:16px}
+.pn{font-family:Fraunces,Georgia,serif;font-size:48px;font-weight:300;line-height:1}
+.pn small{font-size:20px;color:var(--mut)}
+.bar{height:6px;background:var(--line);margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+.prog p{margin:8px 0 0;font-size:13px;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:14px 12px;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+nav b{color:var(--blue)}
+.item{border-bottom:1px solid var(--line)}
+.ih{max-width:1040px;margin:0 auto 32px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:24px 32px;align-items:start}
+.big{font-size:clamp(96px,14vw,168px);line-height:.8;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.lab{font-size:13px;color:var(--mut);margin:0 0 4px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 12px;font-weight:600;text-wrap:balance}
+.task{margin:0;max-width:60ch}
+.meth{border-left:1px solid var(--ink);padding-left:16px}
+.meth ul{margin:0;padding-left:18px;font-size:14px}
+.meth li{margin-bottom:6px}
+.exs{max-width:820px;margin:0 auto}
+.ex{border-top:1px solid var(--ink);padding:16px 0 24px}
+.exh{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.exn{font-size:24px;font-weight:600}
+.done{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);padding:0 14px;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;flex:none}
+.done .box{width:16px;height:16px;border:1.5px solid var(--ink);display:inline-block}
+.done[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.done[aria-pressed="true"] .box{background:var(--blue);border-color:var(--blue)}
+.done:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stm{margin:8px 0 12px}
+.stm p{margin:6px 0}
+.m{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+mjx-container[display="true"]{margin:.4em 0!important}
+.st mjx-container{text-align:left!important}
+.qs{list-style:none;padding:0;margin:8px 0 0}
+.qs li{margin-bottom:6px;padding-left:2em;text-indent:-2em}
+.ql{font-weight:600}
+.tri{width:100%;max-width:480px;height:auto;display:block;margin:8px 0;color:var(--ink)}
+summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:500;color:var(--blue)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+.sh{display:none}
+details[open] .sh{display:inline}
+details[open] .sl{display:none}
+.solb{background:var(--soft);border:1px solid var(--line);padding:16px clamp(12px,3vw,24px);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.solb{animation:none}.bar i{transition:none}summary::before{transition:none}}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.expl{margin-bottom:16px}
+.expl p{margin:4px 0 0}
+.proc h4{font-size:15px;margin:20px 0 4px;font-weight:600}
+.proc p{margin:8px 0;max-width:68ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+.cols p{margin:6px 0 0}
+.cols .res{font-size:14px;color:var(--mut)}
+.ok{color:var(--blue);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+.ck{background:var(--yel);padding:10px 14px;margin-top:12px;font-size:15px}
+footer{color:var(--mut);font-size:13px}
+@media (max-width:860px){.ih{grid-template-columns:auto minmax(0,1fr)}.meth{grid-column:1/-1}}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+@media (max-width:600px){.top .wrap{grid-template-columns:1fr}.big{font-size:84px}.ih{gap:16px}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global',scale:1.3}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <div>
+    <p class="kick">Preparación de examen · 30 ejercicios · como en clases</p>
+    <h1>Resuélvelo en la hoja. Revisa después.</h1>
+    <p class="sub">Solo los temas del examen: sistemas de 4 incógnitas, sumatorias, teorema del seno y del coseno, y función exponencial. Cada proceso está escrito como lo hace el profe en sus clases y guías.</p>
+  </div>
+  <div class="prog" aria-live="polite">
+    <div class="pn"><span id="dn">0</span><small> / 30</small></div>
+    <div class="bar"><i id="bi"></i></div>
+    <p>Ejercicios marcados como hechos. Se guardan en este navegador.</p>
+  </div>
+</div></header>
+<nav aria-label="Temas"><div class="wrap">
+  <a href="#sistemas"><b>1</b> Sistemas</a>
+  <a href="#sumatoria"><b>2</b> Sumatorias</a>
+  <a href="#triangulos"><b>3</b> Seno y coseno</a>
+  <a href="#exponencial"><b>4</b> Exponencial</a>
+</div></nav>
+
+<section class="item band" id="sistemas">
+  <div class="ih">
+    <div class="big" aria-hidden="true">1</div>
+    <div><p class="lab">Tema 1</p><h2>Sistemas de 4 incógnitas</h2><p class="task">Resuelve con la matriz ampliada y operaciones de fila. Indica si hay solución única, no hay solución o hay infinitas soluciones.</p></div>
+    <div class="meth"><p class="lab">Cómo se hace</p><ul><li>\(f_{ij}(k)\): a la fila \(i\) le sumas \(k\) veces la fila \(j\).</li><li>\(f_i(k)\): multiplicas la fila \(i\) por \(k\) (nunca se divide).</li><li>\(f_i \leftrightarrow f_j\): cambias de lugar dos filas.</li><li>Debajo de un 1, \(k\) es el número que quieres borrar con el signo cambiado.</li><li>Al final despejas de abajo hacia arriba y enmarcas cada resultado.</li></ul></div>
+  </div>
+  <div class="exs">
+  <article class="ex" id="e1">
+    <header class="exh"><span class="exn">1.1</span>
+      <button class="done" data-id="e1" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\begin{cases}x_1+x_2+x_3+x_4=5\\2x_1-x_2+x_3-x_4=7\\x_1+2x_2-x_3+x_4=-2\\3x_1+x_2-x_3+2x_4=4\end{cases}$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Sistema de 4 ecuaciones con 4 incógnitas. La idea es dejar la matriz en escalera, con ceros debajo de la diagonal, y después despejar de abajo hacia arriba. Como no se divide ninguna fila, cuando el número de arriba no sirve se multiplica la fila de abajo por un entero.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Matriz ampliada</h4>
+<p>Copio los números que acompañan a cada \(x\) y, después de la raya, el resultado. Si una letra no aparece, su número es 0.</p>
+<div class="m">$$\left(\begin{array}{cccc|c}1&1&1&1&5\\2&-1&1&-1&7\\1&2&-1&1&-2\\3&1&-1&2&4\end{array}\right)$$</div>
+<h4>2 · Ceros debajo del 1 de la fila 1</h4>
+<p>La fila 1 es \((1,\,1,\,1,\,1\mid 5)\). En la fila 2 hay un 2. En la fila 3 hay un 1. En la fila 4 hay un 3. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 1, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{21}(-2)\)</p><div class="m">$$\begin{aligned}2+1\cdot(-2)&=0\\-1+1\cdot(-2)&=-3\\1+1\cdot(-2)&=-1\\-1+1\cdot(-2)&=-3\\7+5\cdot(-2)&=-3\end{aligned}$$</div><p class="res">Nueva fila 2: \((0,\,-3,\,-1,\,-3\mid -3)\)</p></div><div><p>\(f_{31}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\2+1\cdot(-1)&=1\\-1+1\cdot(-1)&=-2\\1+1\cdot(-1)&=0\\-2+5\cdot(-1)&=-7\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,1,\,-2,\,0\mid -7)\)</p></div><div><p>\(f_{41}(-3)\)</p><div class="m">$$\begin{aligned}3+1\cdot(-3)&=0\\1+1\cdot(-3)&=-2\\-1+1\cdot(-3)&=-4\\2+1\cdot(-3)&=-1\\4+5\cdot(-3)&=-11\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,-2,\,-4,\,-1\mid -11)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{21}(-2)\\f_{31}(-1)\\f_{41}(-3)}}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&-3&-1&-3&-3\\0&1&-2&0&-7\\0&-2&-4&-1&-11\end{array}\right)$$</div>
+<h4>3 · Cambiar filas</h4><p>Necesito un número cómodo en el lugar 2 de la diagonal. La fila 3 tiene un 1 ahí, así que cambio la fila 2 con la fila 3.</p>
+<div class="m">$$\xrightarrow{f_2\leftrightarrow f_3}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&0&-7\\0&-3&-1&-3&-3\\0&-2&-4&-1&-11\end{array}\right)$$</div>
+<h4>4 · Ceros debajo del 1 de la fila 2</h4>
+<p>La fila 2 es \((0,\,1,\,-2,\,0\mid -7)\). En la fila 3 hay un -3. En la fila 4 hay un -2. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 2, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{32}(3)\)</p><div class="m">$$\begin{aligned}0+0\cdot3&=0\\-3+1\cdot3&=0\\-1+(-2)\cdot3&=-7\\-3+0\cdot3&=-3\\-3+(-7)\cdot3&=-24\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,0,\,-7,\,-3\mid -24)\)</p></div><div><p>\(f_{42}(2)\)</p><div class="m">$$\begin{aligned}0+0\cdot2&=0\\-2+1\cdot2&=0\\-4+(-2)\cdot2&=-8\\-1+0\cdot2&=-1\\-11+(-7)\cdot2&=-25\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,-8,\,-1\mid -25)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{32}(3)\\f_{42}(2)}}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&0&-7\\0&0&-7&-3&-24\\0&0&-8&-1&-25\end{array}\right)$$</div>
+<h4>5 · Cero debajo del -7, sin dividir</h4>
+<p>Con el -7 no puedo borrar el -8 usando un número entero. Primero multiplico la fila 4 por 7: el -8 pasa a -56. Después le sumo la fila 3 multiplicada por -8, porque \(-56+(-7)\cdot(-8)=0\).</p>
+<div class="m">$$\xrightarrow{f_4(7)}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&0&-7\\0&0&-7&-3&-24\\0&0&-56&-7&-175\end{array}\right)$$</div>
+<div class="cols"><div><p>\(f_{43}(-8)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-8)&=0\\0+0\cdot(-8)&=0\\-56+(-7)\cdot(-8)&=0\\-7+(-3)\cdot(-8)&=17\\-175+(-24)\cdot(-8)&=17\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,0,\,17\mid 17)\)</p></div></div>
+<div class="m">$$\xrightarrow{f_{43}(-8)}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&0&-7\\0&0&-7&-3&-24\\0&0&0&17&17\end{array}\right)$$</div>
+<h4>6 · Despejar de abajo hacia arriba</h4>
+<p>Cada fila vuelve a ser una ecuación. La última tiene una sola letra.</p>
+<p>Fila 4:</p>
+<div class="m">$$\begin{aligned}17x_4&=17\\x_4&=17\div17\end{aligned}\qquad\boxed{x_4=1}$$</div>
+<p>Fila 3, con \(x_4=1\):</p>
+<div class="m">$$\begin{aligned}-7x_3-3x_4&=-24\\-7x_3-3\cdot 1&=-24\\-7x_3-3&=-24\\-7x_3&=-21\\x_3&=-21\div(-7)\end{aligned}\qquad\boxed{x_3=3}$$</div>
+<p>Fila 2, con \(x_3=3\):</p>
+<div class="m">$$\begin{aligned}x_2-2x_3&=-7\\x_2-2\cdot 3&=-7\\x_2-6&=-7\\x_2&=-1\end{aligned}\qquad\boxed{x_2=-1}$$</div>
+<p>Fila 1, con \(x_2=-1\), \(x_3=3\), \(x_4=1\):</p>
+<div class="m">$$\begin{aligned}x_1+x_2+x_3+x_4&=5\\x_1+(-1)+3+1&=5\\x_1+3&=5\\x_1&=2\end{aligned}\qquad\boxed{x_1=2}$$</div>
+<p><span class="ok">∴ Solución única.</span></p>
+<div class="m">$$\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}2\\-1\\3\\1\end{pmatrix}$$</div>
+<div class="ck">Comprobación en la ecuación 2: \(2(2)-(-1)+3-1=4+1+3-1=7\). En la ecuación 4: \(3(2)+(-1)-3+2(1)=6-1-3+2=4\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e2">
+    <header class="exh"><span class="exn">1.2</span>
+      <button class="done" data-id="e2" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\begin{cases}x_1+x_2+x_3+x_4=5\\2x_1+3x_2+3x_4=11\\x_1+2x_2-x_3+2x_4=6\end{cases}$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Son 3 ecuaciones y 4 incógnitas: faltan ecuaciones para despejar todo. Al escalonar, una fila queda completa en ceros (\(0=0\)). No es contradicción, así que hay infinitas soluciones y las incógnitas que sobran quedan libres.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Matriz ampliada</h4>
+<p>Copio los números que acompañan a cada \(x\) y, después de la raya, el resultado. Si una letra no aparece, su número es 0.</p>
+<div class="m">$$\left(\begin{array}{cccc|c}1&1&1&1&5\\2&3&0&3&11\\1&2&-1&2&6\end{array}\right)$$</div>
+<h4>2 · Ceros debajo del 1 de la fila 1</h4>
+<p>La fila 1 es \((1,\,1,\,1,\,1\mid 5)\). En la fila 2 hay un 2. En la fila 3 hay un 1. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 1, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{21}(-2)\)</p><div class="m">$$\begin{aligned}2+1\cdot(-2)&=0\\3+1\cdot(-2)&=1\\0+1\cdot(-2)&=-2\\3+1\cdot(-2)&=1\\11+5\cdot(-2)&=1\end{aligned}$$</div><p class="res">Nueva fila 2: \((0,\,1,\,-2,\,1\mid 1)\)</p></div><div><p>\(f_{31}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\2+1\cdot(-1)&=1\\-1+1\cdot(-1)&=-2\\2+1\cdot(-1)&=1\\6+5\cdot(-1)&=1\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,1,\,-2,\,1\mid 1)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{21}(-2)\\f_{31}(-1)}}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&1&1\\0&1&-2&1&1\end{array}\right)$$</div>
+<h4>3 · Ceros debajo del 1 de la fila 2</h4>
+<p>La fila 2 es \((0,\,1,\,-2,\,1\mid 1)\). En la fila 3 hay un 1. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 2, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{32}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\1+1\cdot(-1)&=0\\-2+(-2)\cdot(-1)&=0\\1+1\cdot(-1)&=0\\1+1\cdot(-1)&=0\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,0,\,0,\,0\mid 0)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{32}(-1)}}\left(\begin{array}{cccc|c}1&1&1&1&5\\0&1&-2&1&1\\0&0&0&0&0\end{array}\right)$$</div>
+<h4>4 · Despejar de abajo hacia arriba</h4>
+<p>La fila de ceros es \(0=0\): no aporta nada pero tampoco contradice. Cada fila útil vuelve a ser una ecuación.</p>
+<p>Sean \(x_3=s\), \(x_4=t\), con \(s,t\in\mathbb{R}\).</p>
+<p>Fila 2, con \(x_3=s\), \(x_4=t\):</p>
+<div class="m">$$\begin{aligned}x_2-2x_3+x_4&=1\\x_2-2\cdot s+t&=1\\x_2-2s+t&=1\\x_2&=1+2s-t\end{aligned}\qquad\boxed{x_2=1+2s-t}$$</div>
+<p>Fila 1, con \(x_2=1+2s-t\), \(x_3=s\), \(x_4=t\):</p>
+<div class="m">$$\begin{aligned}x_1+x_2+x_3+x_4&=5\\x_1+(1+2s-t)+s+t&=5\\x_1+1+3s&=5\\x_1&=4-3s\end{aligned}\qquad\boxed{x_1=4-3s}$$</div>
+<p><span class="ok">∴ Infinitas soluciones.</span></p>
+<div class="m">$$\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}4-3s\\1+2s-t\\s\\t\end{pmatrix},\qquad s,t\in\mathbb{R}$$</div>
+<div class="ck">Comprobación con \(s=1\) y \(t=1\): queda \((1,\,2,\,1,\,1)\). En la ecuación 2: \(2(1)+3(2)+3(1)=11\). En la ecuación 3: \(1+2(2)-1+2(1)=6\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e7">
+    <header class="exh"><span class="exn">1.3</span>
+      <button class="done" data-id="e7" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\begin{cases}x_1+x_2-2x_3+2x_4=1\\x_1+3x_2+x_3+x_4=2\\3x_1+3x_2-2x_3+3x_4=5\\x_1+3x_2+x_3=4\end{cases}$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Sistema 4×4. Ojo: en la cuarta ecuación no aparece \(x_4\), así que su número es 0.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Matriz ampliada</h4>
+<p>Copio los números que acompañan a cada \(x\) y, después de la raya, el resultado. Si una letra no aparece, su número es 0.</p>
+<div class="m">$$\left(\begin{array}{cccc|c}1&1&-2&2&1\\1&3&1&1&2\\3&3&-2&3&5\\1&3&1&0&4\end{array}\right)$$</div>
+<h4>2 · Ceros debajo del 1 de la fila 1</h4>
+<p>La fila 1 es \((1,\,1,\,-2,\,2\mid 1)\). En la fila 2 hay un 1. En la fila 3 hay un 3. En la fila 4 hay un 1. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 1, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{21}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\3+1\cdot(-1)&=2\\1+(-2)\cdot(-1)&=3\\1+2\cdot(-1)&=-1\\2+1\cdot(-1)&=1\end{aligned}$$</div><p class="res">Nueva fila 2: \((0,\,2,\,3,\,-1\mid 1)\)</p></div><div><p>\(f_{31}(-3)\)</p><div class="m">$$\begin{aligned}3+1\cdot(-3)&=0\\3+1\cdot(-3)&=0\\-2+(-2)\cdot(-3)&=4\\3+2\cdot(-3)&=-3\\5+1\cdot(-3)&=2\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,0,\,4,\,-3\mid 2)\)</p></div><div><p>\(f_{41}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\3+1\cdot(-1)&=2\\1+(-2)\cdot(-1)&=3\\0+2\cdot(-1)&=-2\\4+1\cdot(-1)&=3\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,2,\,3,\,-2\mid 3)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{21}(-1)\\f_{31}(-3)\\f_{41}(-1)}}\left(\begin{array}{cccc|c}1&1&-2&2&1\\0&2&3&-1&1\\0&0&4&-3&2\\0&2&3&-2&3\end{array}\right)$$</div>
+<h4>3 · Ceros debajo del 2 de la fila 2</h4>
+<p>La fila 2 es \((0,\,2,\,3,\,-1\mid 1)\). En la fila 4 hay un 2. Elijo cada \(k\) para que se anule: \(2+2\cdot(-1)=0\). A cada número le sumo el que tiene arriba en la fila 2, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{42}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\2+2\cdot(-1)&=0\\3+3\cdot(-1)&=0\\-2+(-1)\cdot(-1)&=-1\\3+1\cdot(-1)&=2\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,0,\,-1\mid 2)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{42}(-1)}}\left(\begin{array}{cccc|c}1&1&-2&2&1\\0&2&3&-1&1\\0&0&4&-3&2\\0&0&0&-1&2\end{array}\right)$$</div>
+<h4>4 · Despejar de abajo hacia arriba</h4>
+<p>Cada fila vuelve a ser una ecuación. La última tiene una sola letra.</p>
+<p>Fila 4:</p>
+<div class="m">$$\begin{aligned}-x_4&=2\\x_4&=2\div(-1)\end{aligned}\qquad\boxed{x_4=-2}$$</div>
+<p>Fila 3, con \(x_4=-2\):</p>
+<div class="m">$$\begin{aligned}4x_3-3x_4&=2\\4x_3-3\cdot (-2)&=2\\4x_3+6&=2\\4x_3&=-4\\x_3&=-4\div4\end{aligned}\qquad\boxed{x_3=-1}$$</div>
+<p>Fila 2, con \(x_3=-1\), \(x_4=-2\):</p>
+<div class="m">$$\begin{aligned}2x_2+3x_3-x_4&=1\\2x_2+3\cdot (-1)-(-2)&=1\\2x_2-1&=1\\2x_2&=2\\x_2&=2\div2\end{aligned}\qquad\boxed{x_2=1}$$</div>
+<p>Fila 1, con \(x_2=1\), \(x_3=-1\), \(x_4=-2\):</p>
+<div class="m">$$\begin{aligned}x_1+x_2-2x_3+2x_4&=1\\x_1+1-2\cdot (-1)+2\cdot (-2)&=1\\x_1-1&=1\\x_1&=2\end{aligned}\qquad\boxed{x_1=2}$$</div>
+<p><span class="ok">∴ Solución única.</span></p>
+<div class="m">$$\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}2\\1\\-1\\-2\end{pmatrix}$$</div>
+<div class="ck">Comprobación en la ecuación 3: \(3(2)+3(1)-2(-1)+3(-2)=6+3+2-6=5\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e8">
+    <header class="exh"><span class="exn">1.4</span>
+      <button class="done" data-id="e8" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\begin{cases}x_1+2x_2-2x_3+x_4=-7\\x_1+2x_2-x_3-2x_4=-10\\2x_1+2x_2+2x_3-2x_4=-2\\3x_1+4x_2+x_3-4x_4=-10\end{cases}$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Mismo método, pero atento: si al escalonar aparece una fila con puros ceros a la izquierda y un número distinto de cero a la derecha, el sistema no tiene solución.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Matriz ampliada</h4>
+<p>Copio los números que acompañan a cada \(x\) y, después de la raya, el resultado. Si una letra no aparece, su número es 0.</p>
+<div class="m">$$\left(\begin{array}{cccc|c}1&2&-2&1&-7\\1&2&-1&-2&-10\\2&2&2&-2&-2\\3&4&1&-4&-10\end{array}\right)$$</div>
+<h4>2 · Ceros debajo del 1 de la fila 1</h4>
+<p>La fila 1 es \((1,\,2,\,-2,\,1\mid -7)\). En la fila 2 hay un 1. En la fila 3 hay un 2. En la fila 4 hay un 3. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 1, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{21}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\2+2\cdot(-1)&=0\\-1+(-2)\cdot(-1)&=1\\-2+1\cdot(-1)&=-3\\-10+(-7)\cdot(-1)&=-3\end{aligned}$$</div><p class="res">Nueva fila 2: \((0,\,0,\,1,\,-3\mid -3)\)</p></div><div><p>\(f_{31}(-2)\)</p><div class="m">$$\begin{aligned}2+1\cdot(-2)&=0\\2+2\cdot(-2)&=-2\\2+(-2)\cdot(-2)&=6\\-2+1\cdot(-2)&=-4\\-2+(-7)\cdot(-2)&=12\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,-2,\,6,\,-4\mid 12)\)</p></div><div><p>\(f_{41}(-3)\)</p><div class="m">$$\begin{aligned}3+1\cdot(-3)&=0\\4+2\cdot(-3)&=-2\\1+(-2)\cdot(-3)&=7\\-4+1\cdot(-3)&=-7\\-10+(-7)\cdot(-3)&=11\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,-2,\,7,\,-7\mid 11)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{21}(-1)\\f_{31}(-2)\\f_{41}(-3)}}\left(\begin{array}{cccc|c}1&2&-2&1&-7\\0&0&1&-3&-3\\0&-2&6&-4&12\\0&-2&7&-7&11\end{array}\right)$$</div>
+<h4>3 · Cambiar filas</h4><p>Necesito un número cómodo en el lugar 2 de la diagonal. La fila 3 tiene un -2 ahí, así que cambio la fila 2 con la fila 3.</p>
+<div class="m">$$\xrightarrow{f_2\leftrightarrow f_3}\left(\begin{array}{cccc|c}1&2&-2&1&-7\\0&-2&6&-4&12\\0&0&1&-3&-3\\0&-2&7&-7&11\end{array}\right)$$</div>
+<h4>4 · Ceros debajo del -2 de la fila 2</h4>
+<p>La fila 2 es \((0,\,-2,\,6,\,-4\mid 12)\). En la fila 4 hay un -2. Elijo cada \(k\) para que se anule: \(-2+(-2)\cdot(-1)=0\). A cada número le sumo el que tiene arriba en la fila 2, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{42}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\-2+(-2)\cdot(-1)&=0\\7+6\cdot(-1)&=1\\-7+(-4)\cdot(-1)&=-3\\11+12\cdot(-1)&=-1\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,1,\,-3\mid -1)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{42}(-1)}}\left(\begin{array}{cccc|c}1&2&-2&1&-7\\0&-2&6&-4&12\\0&0&1&-3&-3\\0&0&1&-3&-1\end{array}\right)$$</div>
+<h4>5 · Ceros debajo del 1 de la fila 3</h4>
+<p>La fila 3 es \((0,\,0,\,1,\,-3\mid -3)\). En la fila 4 hay un 1. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 3, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{43}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\0+0\cdot(-1)&=0\\1+1\cdot(-1)&=0\\-3+(-3)\cdot(-1)&=0\\-1+(-3)\cdot(-1)&=2\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,0,\,0\mid 2)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{43}(-1)}}\left(\begin{array}{cccc|c}1&2&-2&1&-7\\0&-2&6&-4&12\\0&0&1&-3&-3\\0&0&0&0&2\end{array}\right)$$</div>
+<h4>6 · Leer la fila mala</h4>
+<p>La última fila es \((0,\,0,\,0,\,0\mid 2)\). Escrita como ecuación:</p>
+<div class="m">$$0x_1+0x_2+0x_3+0x_4=2$$</div>
+<p>Cero nunca puede dar 2. Es imposible.</p><p><span class="bad">∴ El sistema no tiene solución.</span></p>
+<div class="ck">Fíjate en el enunciado: la ecuación 4 tiene los mismos números que la 2 más la 3 (\(3x_1+4x_2+x_3-4x_4\)), pero su resultado debería ser \(-10+(-2)=-12\) y dice \(-10\). Por eso se contradicen.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e9">
+    <header class="exh"><span class="exn">1.5</span>
+      <button class="done" data-id="e9" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\begin{cases}x_1+2x_2-2x_3-2x_4=-3\\x_1+x_2+2x_3+x_4=-1\\x_1+2x_2+3x_3+3x_4=-3\\2x_1+3x_2+5x_3+4x_4=-4\end{cases}$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Son 4 ecuaciones, pero una es la suma de otras dos (la 4 es la 2 más la 3). Al escalonar, esa fila se vuelve toda ceros (\(0=0\)) y queda una incógnita libre, a la que se le pone una letra (\(t\)).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Matriz ampliada</h4>
+<p>Copio los números que acompañan a cada \(x\) y, después de la raya, el resultado. Si una letra no aparece, su número es 0.</p>
+<div class="m">$$\left(\begin{array}{cccc|c}1&2&-2&-2&-3\\1&1&2&1&-1\\1&2&3&3&-3\\2&3&5&4&-4\end{array}\right)$$</div>
+<h4>2 · Ceros debajo del 1 de la fila 1</h4>
+<p>La fila 1 es \((1,\,2,\,-2,\,-2\mid -3)\). En la fila 2 hay un 1. En la fila 3 hay un 1. En la fila 4 hay un 2. Uso esos números con el signo cambiado. A cada número le sumo el que tiene arriba en la fila 1, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{21}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\1+2\cdot(-1)&=-1\\2+(-2)\cdot(-1)&=4\\1+(-2)\cdot(-1)&=3\\-1+(-3)\cdot(-1)&=2\end{aligned}$$</div><p class="res">Nueva fila 2: \((0,\,-1,\,4,\,3\mid 2)\)</p></div><div><p>\(f_{31}(-1)\)</p><div class="m">$$\begin{aligned}1+1\cdot(-1)&=0\\2+2\cdot(-1)&=0\\3+(-2)\cdot(-1)&=5\\3+(-2)\cdot(-1)&=5\\-3+(-3)\cdot(-1)&=0\end{aligned}$$</div><p class="res">Nueva fila 3: \((0,\,0,\,5,\,5\mid 0)\)</p></div><div><p>\(f_{41}(-2)\)</p><div class="m">$$\begin{aligned}2+1\cdot(-2)&=0\\3+2\cdot(-2)&=-1\\5+(-2)\cdot(-2)&=9\\4+(-2)\cdot(-2)&=8\\-4+(-3)\cdot(-2)&=2\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,-1,\,9,\,8\mid 2)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{21}(-1)\\f_{31}(-1)\\f_{41}(-2)}}\left(\begin{array}{cccc|c}1&2&-2&-2&-3\\0&-1&4&3&2\\0&0&5&5&0\\0&-1&9&8&2\end{array}\right)$$</div>
+<h4>3 · Ceros debajo del -1 de la fila 2</h4>
+<p>La fila 2 es \((0,\,-1,\,4,\,3\mid 2)\). En la fila 4 hay un -1. Elijo cada \(k\) para que se anule: \(-1+(-1)\cdot(-1)=0\). A cada número le sumo el que tiene arriba en la fila 2, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{42}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\-1+(-1)\cdot(-1)&=0\\9+4\cdot(-1)&=5\\8+3\cdot(-1)&=5\\2+2\cdot(-1)&=0\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,5,\,5\mid 0)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{42}(-1)}}\left(\begin{array}{cccc|c}1&2&-2&-2&-3\\0&-1&4&3&2\\0&0&5&5&0\\0&0&5&5&0\end{array}\right)$$</div>
+<h4>4 · Ceros debajo del 5 de la fila 3</h4>
+<p>La fila 3 es \((0,\,0,\,5,\,5\mid 0)\). En la fila 4 hay un 5. Elijo cada \(k\) para que se anule: \(5+5\cdot(-1)=0\). A cada número le sumo el que tiene arriba en la fila 3, multiplicado por \(k\).</p>
+<div class="cols"><div><p>\(f_{43}(-1)\)</p><div class="m">$$\begin{aligned}0+0\cdot(-1)&=0\\0+0\cdot(-1)&=0\\5+5\cdot(-1)&=0\\5+5\cdot(-1)&=0\\0+0\cdot(-1)&=0\end{aligned}$$</div><p class="res">Nueva fila 4: \((0,\,0,\,0,\,0\mid 0)\)</p></div></div>
+<div class="m">$$\xrightarrow{\substack{f_{43}(-1)}}\left(\begin{array}{cccc|c}1&2&-2&-2&-3\\0&-1&4&3&2\\0&0&5&5&0\\0&0&0&0&0\end{array}\right)$$</div>
+<h4>5 · Despejar de abajo hacia arriba</h4>
+<p>La fila de ceros es \(0=0\): no aporta nada pero tampoco contradice. Cada fila útil vuelve a ser una ecuación.</p>
+<p>Sea \(x_4=t\), con \(t\in\mathbb{R}\).</p>
+<p>Fila 3, con \(x_4=t\):</p>
+<div class="m">$$\begin{aligned}5x_3+5x_4&=0\\5x_3+5\cdot t&=0\\5x_3+5t&=0\\5x_3&=-5t\\x_3&=-5t\div5\end{aligned}\qquad\boxed{x_3=-t}$$</div>
+<p>Fila 2, con \(x_3=-t\), \(x_4=t\):</p>
+<div class="m">$$\begin{aligned}-x_2+4x_3+3x_4&=2\\-x_2+4\cdot (-t)+3\cdot t&=2\\-x_2-t&=2\\-x_2&=2+t\\x_2&=(2+t)\div(-1)\end{aligned}\qquad\boxed{x_2=-2-t}$$</div>
+<p>Fila 1, con \(x_2=-2-t\), \(x_3=-t\), \(x_4=t\):</p>
+<div class="m">$$\begin{aligned}x_1+2x_2-2x_3-2x_4&=-3\\x_1+2\cdot (-2-t)-2\cdot (-t)-2\cdot t&=-3\\x_1-4-2t&=-3\\x_1&=1+2t\end{aligned}\qquad\boxed{x_1=1+2t}$$</div>
+<p><span class="ok">∴ Infinitas soluciones.</span></p>
+<div class="m">$$\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}1+2t\\-2-t\\-t\\t\end{pmatrix},\qquad t\in\mathbb{R}$$</div>
+<div class="ck">Comprobación con \(t=1\): queda \((3,\,-3,\,-1,\,1)\). En la ecuación 2: \(3+(-3)+2(-1)+1=-1\). En la ecuación 4: \(2(3)+3(-3)+5(-1)+4(1)=-4\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  </div>
+</section>
+
+<section class="item band" id="sumatoria">
+  <div class="ih">
+    <div class="big" aria-hidden="true">2</div>
+    <div><p class="lab">Tema 2</p><h2>Sumatorias</h2><p class="task">Calcula el valor exacto. Desarrolla, separa una sumatoria por término, aplica el cambio de índice a cada una y usa las fórmulas.</p></div>
+    <div class="meth"><p class="lab">Fórmulas</p><ul><li>\(\displaystyle\sum_{k=1}^{n}c=c\cdot n\)</li><li>\(\displaystyle\sum_{k=1}^{n}k=\frac{n(n+1)}{2}\)</li><li>\(\displaystyle\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}\)</li><li>\(\displaystyle\sum_{k=1}^{n}k^3=\frac{n^2(n+1)^2}{4}\)</li><li>\(\displaystyle\sum_{k=r}^{n}a_k=\sum_{k=1}^{n}a_k-\sum_{k=1}^{r-1}a_k\)</li></ul></div>
+  </div>
+  <div class="exs">
+  <article class="ex" id="e3">
+    <header class="exh"><span class="exn">2.1</span>
+      <button class="done" data-id="e3" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\sum_{k=7}^{50}(3k-1)^2$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Las fórmulas solo sirven con sumas que parten en 1 y con cosas sueltas como \(k^2\) o \(k\). Por eso primero se desarrolla el cuadrado, se separa una sumatoria por término y a cada una se le aplica el cambio de índice: parte en 7, así que se resta de 1 a 6.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Desarrollar</h4><p>Cuadrado de binomio, con \(a=3k\) y \(b=1\).</p><div class="m">$$\begin{aligned}(a-b)^2&=a^2-2ab+b^2\\(3k-1)^2&=(3k)^2-2\cdot3k\cdot1+1^2\\&=9k^2-6k+1\end{aligned}$$</div>
+<h4>2 · Separar una sumatoria por término</h4><p>Los números que multiplican salen afuera.</p>
+<div class="m">$$\begin{aligned}\sum_{k=7}^{50}(3k-1)^2&=\sum_{k=7}^{50}(9k^2-6k+1)\\&=9\sum_{k=7}^{50}k^2-6\sum_{k=7}^{50}k+\sum_{k=7}^{50}1\end{aligned}$$</div>
+<h4>3 · Cambio de índice en cada una</h4><p>Cada sumatoria parte en 7, así que va de 1 a 50 menos de 1 a 6 (\(7-1=6\)).</p>
+<div class="m">$$=9\left(\sum_{k=1}^{50}k^2-\sum_{k=1}^{6}k^2\right)-6\left(\sum_{k=1}^{50}k-\sum_{k=1}^{6}k\right)+\left(\sum_{k=1}^{50}1-\sum_{k=1}^{6}1\right)$$</div>
+<h4>4 · Reemplazar las fórmulas</h4>
+<div class="m">$$=9\left(\frac{50\cdot51\cdot101}{6}-\frac{6\cdot7\cdot13}{6}\right)-6\left(\frac{50\cdot51}{2}-\frac{6\cdot7}{2}\right)+(1\cdot50-1\cdot6)$$</div>
+<h4>5 · Calcular</h4>
+<p>Primero cada fracción:</p>
+<div class="m">$$\begin{aligned}\frac{50\cdot51\cdot101}{6}&=\frac{257\,550}{6}=42\,925\\\frac{6\cdot7\cdot13}{6}&=\frac{546}{6}=91\\\frac{50\cdot51}{2}&=\frac{2\,550}{2}=1\,275\\\frac{6\cdot7}{2}&=\frac{42}{2}=21\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}&=9(42\,925-91)-6(1\,275-21)+(50-6)\\&=9(42\,834)-6(1\,254)+44\\&=385\,506-7\,524+44\\&=378\,026\end{aligned}$$</div>
+<p><span class="ok">∴ El resultado es 378 026.</span></p>
+<div class="ck">Comprobación en la calculadora: \(\Sigma\) de \((3X-1)^2\), con \(X\) desde 7 hasta 50, debe dar \(378\,026\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e10">
+    <header class="exh"><span class="exn">2.2</span>
+      <button class="done" data-id="e10" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\sum_{k=5}^{40}(2k+3)^2$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual que el 2.1: se desarrolla el cuadrado, se separa en tres sumatorias y a cada una se le aplica el cambio de índice. Parte en 5, así que se resta de 1 a 4.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Desarrollar</h4><p>Cuadrado de binomio, con \(a=2k\) y \(b=3\).</p><div class="m">$$\begin{aligned}(a+b)^2&=a^2+2ab+b^2\\(2k+3)^2&=(2k)^2+2\cdot2k\cdot3+3^2\\&=4k^2+12k+9\end{aligned}$$</div>
+<h4>2 · Separar una sumatoria por término</h4><p>Los números que multiplican salen afuera.</p>
+<div class="m">$$\begin{aligned}\sum_{k=5}^{40}(2k+3)^2&=\sum_{k=5}^{40}(4k^2+12k+9)\\&=4\sum_{k=5}^{40}k^2+12\sum_{k=5}^{40}k+\sum_{k=5}^{40}9\end{aligned}$$</div>
+<h4>3 · Cambio de índice en cada una</h4><p>Cada sumatoria parte en 5, así que va de 1 a 40 menos de 1 a 4 (\(5-1=4\)).</p>
+<div class="m">$$=4\left(\sum_{k=1}^{40}k^2-\sum_{k=1}^{4}k^2\right)+12\left(\sum_{k=1}^{40}k-\sum_{k=1}^{4}k\right)+\left(\sum_{k=1}^{40}9-\sum_{k=1}^{4}9\right)$$</div>
+<h4>4 · Reemplazar las fórmulas</h4>
+<div class="m">$$=4\left(\frac{40\cdot41\cdot81}{6}-\frac{4\cdot5\cdot9}{6}\right)+12\left(\frac{40\cdot41}{2}-\frac{4\cdot5}{2}\right)+(9\cdot40-9\cdot4)$$</div>
+<h4>5 · Calcular</h4>
+<p>Primero cada fracción:</p>
+<div class="m">$$\begin{aligned}\frac{40\cdot41\cdot81}{6}&=\frac{132\,840}{6}=22\,140\\\frac{4\cdot5\cdot9}{6}&=\frac{180}{6}=30\\\frac{40\cdot41}{2}&=\frac{1\,640}{2}=820\\\frac{4\cdot5}{2}&=\frac{20}{2}=10\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}&=4(22\,140-30)+12(820-10)+(360-36)\\&=4(22\,110)+12(810)+324\\&=88\,440+9\,720+324\\&=98\,484\end{aligned}$$</div>
+<p><span class="ok">∴ El resultado es 98 484.</span></p>
+<div class="ck">Comprobación en la calculadora: \(\Sigma\) de \((2X+3)^2\), con \(X\) desde 5 hasta 40, debe dar \(98\,484\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e11">
+    <header class="exh"><span class="exn">2.3</span>
+      <button class="done" data-id="e11" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\sum_{k=10}^{30}(k^3-2k)$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Aquí aparece \(k^3\), así que se usa la fórmula de \(\sum k^3\). No hay nada que desarrollar. Parte en 10, así que se resta de 1 a 9.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Separar una sumatoria por término</h4><p>Los números que multiplican salen afuera.</p>
+<div class="m">$$\sum_{k=10}^{30}(k^3-2k)=\sum_{k=10}^{30}k^3-2\sum_{k=10}^{30}k$$</div>
+<h4>2 · Cambio de índice en cada una</h4><p>Cada sumatoria parte en 10, así que va de 1 a 30 menos de 1 a 9 (\(10-1=9\)).</p>
+<div class="m">$$=\left(\sum_{k=1}^{30}k^3-\sum_{k=1}^{9}k^3\right)-2\left(\sum_{k=1}^{30}k-\sum_{k=1}^{9}k\right)$$</div>
+<h4>3 · Reemplazar las fórmulas</h4>
+<div class="m">$$=\left(\frac{30^2\cdot31^2}{4}-\frac{9^2\cdot10^2}{4}\right)-2\left(\frac{30\cdot31}{2}-\frac{9\cdot10}{2}\right)$$</div>
+<h4>4 · Calcular</h4>
+<p>Primero cada fracción:</p>
+<div class="m">$$\begin{aligned}\frac{30^2\cdot31^2}{4}&=\frac{864\,900}{4}=216\,225\\\frac{9^2\cdot10^2}{4}&=\frac{8\,100}{4}=2\,025\\\frac{30\cdot31}{2}&=\frac{930}{2}=465\\\frac{9\cdot10}{2}&=\frac{90}{2}=45\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}&=(216\,225-2\,025)-2(465-45)\\&=214\,200-2(420)\\&=214\,200-840\\&=213\,360\end{aligned}$$</div>
+<p><span class="ok">∴ El resultado es 213 360.</span></p>
+<div class="ck">Comprobación en la calculadora: \(\Sigma\) de \((X^3-2X)\), con \(X\) desde 10 hasta 30, debe dar \(213\,360\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e12">
+    <header class="exh"><span class="exn">2.4</span>
+      <button class="done" data-id="e12" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\sum_{k=8}^{45}(k+1)(k-2)$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Primero se multiplican los dos paréntesis para que queden términos sueltos. Después, lo mismo de siempre. Parte en 8, así que se resta de 1 a 7.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Desarrollar</h4><p>Multiplico los dos paréntesis: cada término del primero por cada término del segundo.</p><div class="m">$$\begin{aligned}(k+1)(k-2)&=k\cdot k+k\cdot(-2)+1\cdot k+1\cdot(-2)\\&=k^2-2k+k-2\\&=k^2-k-2\end{aligned}$$</div>
+<h4>2 · Separar una sumatoria por término</h4><p>Los números que multiplican salen afuera.</p>
+<div class="m">$$\begin{aligned}\sum_{k=8}^{45}(k+1)(k-2)&=\sum_{k=8}^{45}(k^2-k-2)\\&=\sum_{k=8}^{45}k^2-\sum_{k=8}^{45}k-\sum_{k=8}^{45}2\end{aligned}$$</div>
+<h4>3 · Cambio de índice en cada una</h4><p>Cada sumatoria parte en 8, así que va de 1 a 45 menos de 1 a 7 (\(8-1=7\)).</p>
+<div class="m">$$=\left(\sum_{k=1}^{45}k^2-\sum_{k=1}^{7}k^2\right)-\left(\sum_{k=1}^{45}k-\sum_{k=1}^{7}k\right)-\left(\sum_{k=1}^{45}2-\sum_{k=1}^{7}2\right)$$</div>
+<h4>4 · Reemplazar las fórmulas</h4>
+<div class="m">$$=\left(\frac{45\cdot46\cdot91}{6}-\frac{7\cdot8\cdot15}{6}\right)-\left(\frac{45\cdot46}{2}-\frac{7\cdot8}{2}\right)-(2\cdot45-2\cdot7)$$</div>
+<h4>5 · Calcular</h4>
+<p>Primero cada fracción:</p>
+<div class="m">$$\begin{aligned}\frac{45\cdot46\cdot91}{6}&=\frac{188\,370}{6}=31\,395\\\frac{7\cdot8\cdot15}{6}&=\frac{840}{6}=140\\\frac{45\cdot46}{2}&=\frac{2\,070}{2}=1\,035\\\frac{7\cdot8}{2}&=\frac{56}{2}=28\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}&=(31\,395-140)-(1\,035-28)-(90-14)\\&=31\,255-1\,007-76\\&=30\,172\end{aligned}$$</div>
+<p><span class="ok">∴ El resultado es 30 172.</span></p>
+<div class="ck">Comprobación en la calculadora: \(\Sigma\) de \((X+1)(X-2)\), con \(X\) desde 8 hasta 45, debe dar \(30\,172\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e13">
+    <header class="exh"><span class="exn">2.5</span>
+      <button class="done" data-id="e13" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><div class="m st">$$\sum_{k=12}^{60}(5k-4)$$</div></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>La más corta: solo \(k\) y un número. Parte en 12, así que se resta de 1 a 11.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>1 · Separar una sumatoria por término</h4><p>Los números que multiplican salen afuera.</p>
+<div class="m">$$\sum_{k=12}^{60}(5k-4)=5\sum_{k=12}^{60}k-\sum_{k=12}^{60}4$$</div>
+<h4>2 · Cambio de índice en cada una</h4><p>Cada sumatoria parte en 12, así que va de 1 a 60 menos de 1 a 11 (\(12-1=11\)).</p>
+<div class="m">$$=5\left(\sum_{k=1}^{60}k-\sum_{k=1}^{11}k\right)-\left(\sum_{k=1}^{60}4-\sum_{k=1}^{11}4\right)$$</div>
+<h4>3 · Reemplazar las fórmulas</h4>
+<div class="m">$$=5\left(\frac{60\cdot61}{2}-\frac{11\cdot12}{2}\right)-(4\cdot60-4\cdot11)$$</div>
+<h4>4 · Calcular</h4>
+<p>Primero cada fracción:</p>
+<div class="m">$$\begin{aligned}\frac{60\cdot61}{2}&=\frac{3\,660}{2}=1\,830\\\frac{11\cdot12}{2}&=\frac{132}{2}=66\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}&=5(1\,830-66)-(240-44)\\&=5(1\,764)-196\\&=8\,820-196\\&=8\,624\end{aligned}$$</div>
+<p><span class="ok">∴ El resultado es 8 624.</span></p>
+<div class="ck">Comprobación en la calculadora: \(\Sigma\) de \((5X-4)\), con \(X\) desde 12 hasta 60, debe dar \(8\,624\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  </div>
+</section>
+
+<section class="item band" id="triangulos">
+  <div class="ih">
+    <div class="big" aria-hidden="true">3</div>
+    <div><p class="lab">Tema 3</p><h2>Teorema del coseno y teorema del seno</h2><p class="task">Ángulos con mayúscula y lados con minúscula: el ángulo \(A\) está frente al lado \(a\), \(B\) frente a \(b\) y \(C\) frente a \(c\). Resultados con dos decimales y calculadora en DEG.</p></div>
+    <div class="meth"><p class="lab">Fórmulas</p><ul><li>Seno: \(\dfrac{\operatorname{sen}(A)}{a}=\dfrac{\operatorname{sen}(B)}{b}=\dfrac{\operatorname{sen}(C)}{c}\)</li><li>Coseno: \(c^2=a^2+b^2-2ab\cos(C)\)</li><li>\(a^2=b^2+c^2-2bc\cos(A)\)</li><li>\(b^2=a^2+c^2-2ac\cos(B)\)</li><li>Coseno: dos lados y el ángulo entre ellos, o los tres lados.</li><li>Seno: un lado con su ángulo opuesto. Para un lado, el lado va arriba; para un ángulo, el seno va arriba.</li><li>\(A+B+C=180°\)</li></ul></div>
+  </div>
+  <div class="exs">
+  <article class="ex" id="e4">
+    <header class="exh"><span class="exn">3.1 · Teorema del coseno</span>
+      <button class="done" data-id="e4" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Hallar \(x\).</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Triángulo con lados de 15 y 28 centímetros, ángulo de 47 grados entre ellos y lado x desconocido">
+<polygon points="30.0,145.0 200.0,145.0 92.1,78.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="145.0" x2="92.1" y2="78.4" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="18.5" y="152.3" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="211.7" y="151.8" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="88.2" y="71.1" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="55.2" y="106.2" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">15 cm</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">28 cm</text>
+<text x="150.3" y="104.9" text-anchor="start" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">x = ?</text>
+<path d="M48.0,145.0 A18,18 0 0 0 42.3,131.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="59.9" y="136.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">47°</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Se conocen dos lados (15 y 28) y el ángulo que está entre ellos (47°). Con eso se usa el teorema del coseno para sacar el lado de enfrente del ángulo. Igual que en clases: se reemplaza y se saca raíz.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<p>El lado \(x\) está frente al ángulo de \(47°\), que es \(A\). Uso la forma del teorema que tiene \(\cos(A)\):</p>
+<div class="m">$$\begin{aligned}a^2&=b^2+c^2-2bc\cos(A)\\x^2&=15^2+28^2-2\cdot15\cdot28\cdot\cos(47°)\\x^2&=225+784-840\cdot0{,}6820\\x^2&=1\,009-572{,}88\\x^2&=436{,}12\\x&=\sqrt{436{,}12}\\x&\approx20{,}88\end{aligned}$$</div>
+<p><span class="ok">∴ El valor de \(x\) es 20,88 cm.</span></p>
+<div class="ck">En la calculadora se puede hacer todo de una vez: \(\sqrt{15^2+28^2-2\cdot15\cdot28\cdot\cos(47)}\), con la calculadora en DEG.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e14">
+    <header class="exh"><span class="exn">3.2 · Teorema del coseno</span>
+      <button class="done" data-id="e14" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Resolver el triángulo: \(a=5\), \(b=7\) y \(C=48°\).</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Triángulo con a igual a 5, b igual a 7 y C igual a 48 grados">
+<polygon points="57.6,145.0 172.4,145.0 165.8,35.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="57.6" y1="145.0" x2="172.4" y2="145.0" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="46.8" y="154.3" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="181.3" y="157.1" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="170.8" y="28.1" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="177.1" y="93.5" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">a = 5</text>
+<text x="106.0" y="84.4" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">b = 7</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">c = ?</text>
+<path d="M153.1,47.8 A18,18 0 0 0 166.9,53.0" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="154.6" y="68.9" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">48°</text>
+<path d="M75.6,145.0 A18,18 0 0 0 70.2,132.2" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="88.6" y="136.0" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+<path d="M154.4,145.0 A18,18 0 0 1 171.3,127.0" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="153.5" y="131.2" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Resolver el triángulo es encontrar todo lo que falta: el lado \(c\) y los ángulos \(A\) y \(B\). Primero el lado con el teorema del coseno, después un ángulo también con el coseno, y el último con la suma de 180°.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>Cálculo de \(c\)</h4>
+<div class="m">$$\begin{aligned}c^2&=a^2+b^2-2ab\cos(C)\\c^2&=5^2+7^2-2\cdot5\cdot7\cdot\cos(48°)\\c&=\sqrt{5^2+7^2-2\cdot5\cdot7\cdot\cos(48°)}\\c&\approx5{,}21\end{aligned}$$</div>
+<h4>Cálculo de \(A\)</h4>
+<p>Uso la forma con \(\cos(A)\), reemplazo todo y despejo, como en clases:</p>
+<div class="m">$$\begin{aligned}a^2&=b^2+c^2-2bc\cos(A)\\5^2&=7^2+5{,}21^2-2\cdot7\cdot5{,}21\cos(A)\\25&=49+27{,}14-72{,}94\cos(A)\\25-49-27{,}14&=-72{,}94\cos(A)\\-51{,}14&=-72{,}94\cos(A)\\\frac{-51{,}14}{-72{,}94}&=\cos(A)\\0{,}7011&=\cos(A)\qquad /\cos^{-1}\\45{,}48°&=A\end{aligned}$$</div>
+<h4>Cálculo de \(B\)</h4>
+<div class="m">$$\begin{aligned}A+B+C&=180°\\45{,}48°+B+48°&=180°\\B&=180°-48°-45{,}48°\\B&=86{,}52°\end{aligned}$$</div>
+<p><span class="ok">∴ Al resolver el triángulo se obtuvo que \(c=5{,}21\), \(A=45{,}48°\) y \(B=86{,}52°\).</span></p>
+<div class="ck">Comprobación: el lado más largo (\(b=7\)) está frente al ángulo más grande (\(B=86{,}52°\)).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e15">
+    <header class="exh"><span class="exn">3.3 · Teorema del coseno</span>
+      <button class="done" data-id="e15" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Un terreno triangular tiene lados de \(9\ \text{m}\), \(13\ \text{m}\) y \(17\ \text{m}\). Determine la medida del mayor de sus ángulos interiores.</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Triángulo con lados de 9, 13 y 17 metros; se pide el ángulo C">
+<polygon points="30.0,145.0 200.0,145.0 140.9,77.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="18.3" y="151.8" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="211.5" y="152.4" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="145.2" y="69.9" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="176.5" y="105.8" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">9 m</text>
+<text x="81.3" y="104.2" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">13 m</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">17 m</text>
+<path d="M125.5,86.5 A18,18 0 0 0 152.7,90.7" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="136.9" y="106.8" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Se conocen los tres lados. El ángulo mayor siempre está frente al lado mayor: aquí es \(C\), frente a 17 m. Se reemplaza en el teorema del coseno y se despeja \(\cos(C)\).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<div class="m">$$\begin{aligned}c^2&=a^2+b^2-2ab\cos(C)\\17^2&=9^2+13^2-2\cdot9\cdot13\cos(C)\\289&=81+169-234\cos(C)\\289&=250-234\cos(C)\\289-250&=-234\cos(C)\\39&=-234\cos(C)\\\frac{39}{-234}&=\cos(C)\\-0{,}1667&=\cos(C)\qquad /\cos^{-1}\\99{,}59°&=C\end{aligned}$$</div>
+<p><span class="ok">∴ El mayor ángulo del terreno mide 99,59°.</span></p>
+<div class="ck">El coseno salió negativo: eso significa que el ángulo es mayor que 90° (obtuso).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e16">
+    <header class="exh"><span class="exn">3.4 · Teorema del coseno</span>
+      <button class="done" data-id="e16" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Dos autos salen al mismo tiempo de un mismo punto por dos carreteras rectas que forman un ángulo de \(72°\). Uno viaja a \(60\ \text{km/h}\) y el otro a \(80\ \text{km/h}\). ¿Qué distancia los separa después de 1,5 horas?</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Dos carreteras desde el punto P con un ángulo de 72 grados y la distancia d entre los autos">
+<polygon points="37.9,145.0 192.1,145.0 73.6,35.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="192.1" y1="145.0" x2="73.6" y2="35.0" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="27.5" y="155.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">P</text>
+<text x="203.2" y="153.5" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">Q</text>
+<text x="69.4" y="27.8" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">R</text>
+<text x="48.2" y="91.5" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">auto 1</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">auto 2</text>
+<text x="138.3" y="84.1" text-anchor="start" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">d = ?</text>
+<path d="M55.9,145.0 A18,18 0 0 0 43.5,127.9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="58.9" y="133.7" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">72°</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Primero se calcula cuánto recorrió cada auto (distancia = velocidad · tiempo). Así quedan dos lados y el ángulo entre ellos, que es el caso del teorema del coseno.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>Distancia recorrida por cada auto</h4>
+<div class="m">$$\begin{aligned}d_1&=60\cdot1{,}5=90\ \text{km}\\d_2&=80\cdot1{,}5=120\ \text{km}\end{aligned}$$</div>
+<h4>Distancia entre los autos</h4>
+<div class="m">$$\begin{aligned}d^2&=90^2+120^2-2\cdot90\cdot120\cdot\cos(72°)\\d^2&=8\,100+14\,400-21\,600\cdot0{,}3090\\d^2&=22\,500-6\,674{,}77\\d^2&=15\,825{,}23\\d&=\sqrt{15\,825{,}23}\\d&\approx125{,}80\ \text{km}\end{aligned}$$</div>
+<p><span class="ok">∴ Después de 1,5 horas los autos están a 125,80 km.</span></p>
+<div class="ck">Error típico: usar las velocidades (60 y 80) como lados. Los lados son las distancias recorridas.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e5">
+    <header class="exh"><span class="exn">3.5 · Teorema del seno</span>
+      <button class="done" data-id="e5" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Resolver el triángulo: \(A=48°\), \(C=71°\) y \(a=18{,}5\).</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Triángulo con A igual a 48 grados, C igual a 71 grados y a igual a 18,5">
+<polygon points="35.0,145.0 195.0,145.0 134.0,35.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="35.0" y1="145.0" x2="134.0" y2="35.0" stroke="var(--blue)" stroke-width="2.5"/>
+<line x1="35.0" y1="145.0" x2="195.0" y2="145.0" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="23.9" y="153.7" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="205.8" y="154.3" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="136.1" y="27.2" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="171.5" y="86.1" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">a = 18,5</text>
+<text x="78.5" y="84.6" text-anchor="end" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">b = ?</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">c = ?</text>
+<path d="M53.0,145.0 A18,18 0 0 0 47.0,131.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="64.2" y="136.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">48°</text>
+<path d="M122.0,48.4 A18,18 0 0 0 142.7,50.7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="131.1" y="64.8" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">71°</text>
+<path d="M177.0,145.0 A18,18 0 0 1 186.3,129.3" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="172.6" y="135.8" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Se conoce un lado con su ángulo opuesto (\(a\) y \(A\)), así que se usa el teorema del seno. Primero el ángulo que falta con la suma de 180°, después cada lado, con el lado arriba para despejarlo fácil.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>Cálculo de \(B\)</h4>
+<div class="m">$$\begin{aligned}A+B+C&=180°\\48°+B+71°&=180°\\B&=180°-48°-71°\\B&=61°\end{aligned}$$</div>
+<h4>Cálculo de \(b\)</h4>
+<div class="m">$$\begin{aligned}\frac{b}{\operatorname{sen}(B)}&=\frac{a}{\operatorname{sen}(A)}\\\frac{b}{\operatorname{sen}(61°)}&=\frac{18{,}5}{\operatorname{sen}(48°)}\\b&=\frac{18{,}5\cdot\operatorname{sen}(61°)}{\operatorname{sen}(48°)}\\b&\approx21{,}77\end{aligned}$$</div>
+<h4>Cálculo de \(c\)</h4>
+<div class="m">$$\begin{aligned}\frac{c}{\operatorname{sen}(C)}&=\frac{a}{\operatorname{sen}(A)}\\\frac{c}{\operatorname{sen}(71°)}&=\frac{18{,}5}{\operatorname{sen}(48°)}\\c&=\frac{18{,}5\cdot\operatorname{sen}(71°)}{\operatorname{sen}(48°)}\\c&\approx23{,}54\end{aligned}$$</div>
+<p><span class="ok">∴ Al resolver el triángulo se obtuvo que \(B=61°\), \(b=21{,}77\) y \(c=23{,}54\).</span></p>
+<div class="ck">Comprobación: el lado más largo (\(c\)) está frente al ángulo más grande (\(C=71°\)).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e17">
+    <header class="exh"><span class="exn">3.6 · Teorema del seno</span>
+      <button class="done" data-id="e17" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Resolver el triángulo: \(C=64°\), \(a=15\) y \(c=20\).</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Triángulo con C igual a 64 grados, a igual a 15 y c igual a 20">
+<polygon points="38.6,145.0 191.4,145.0 159.1,35.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38.6" y1="145.0" x2="159.1" y2="35.0" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="27.4" y="153.5" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="201.8" y="155.1" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="163.6" y="27.9" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="182.9" y="91.7" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">a = 15</text>
+<text x="93.4" y="84.1" text-anchor="end" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">b = ?</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">c = 20</text>
+<path d="M145.8,47.1 A18,18 0 0 0 164.2,52.3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="152.1" y="64.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">64°</text>
+<path d="M56.6,145.0 A18,18 0 0 0 51.9,132.9" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="72.1" y="136.0" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+<path d="M173.4,145.0 A18,18 0 0 1 186.4,127.7" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="170.6" y="133.4" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Se conoce \(c\) con su ángulo opuesto \(C\). Con el teorema del seno se saca primero el ángulo \(A\) (con el seno arriba y \(\operatorname{sen}^{-1}\)), después \(B\) con la suma de 180° y al final el lado \(b\).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>Cálculo de \(A\)</h4>
+<div class="m">$$\begin{aligned}\frac{\operatorname{sen}(A)}{a}&=\frac{\operatorname{sen}(C)}{c}\\\frac{\operatorname{sen}(A)}{15}&=\frac{\operatorname{sen}(64°)}{20}\\\operatorname{sen}(A)&=\frac{15\cdot\operatorname{sen}(64°)}{20}\\\operatorname{sen}(A)&=0{,}6741\\A&=\operatorname{sen}^{-1}(0{,}6741)\\A&=42{,}38°\end{aligned}$$</div>
+<h4>Cálculo de \(B\)</h4>
+<div class="m">$$\begin{aligned}A+B+C&=180°\\42{,}38°+B+64°&=180°\\B&=180°-64°-42{,}38°\\B&=73{,}62°\end{aligned}$$</div>
+<h4>Cálculo de \(b\)</h4>
+<div class="m">$$\begin{aligned}\frac{b}{\operatorname{sen}(B)}&=\frac{c}{\operatorname{sen}(C)}\\\frac{b}{\operatorname{sen}(73{,}62°)}&=\frac{20}{\operatorname{sen}(64°)}\\b&=\frac{20\cdot\operatorname{sen}(73{,}62°)}{\operatorname{sen}(64°)}\\b&\approx21{,}35\end{aligned}$$</div>
+<p><span class="ok">∴ Al resolver el triángulo se obtuvo que \(A=42{,}38°\), \(B=73{,}62°\) y \(b=21{,}35\).</span></p>
+<div class="ck">Comprobación: \(42{,}38°+73{,}62°+64°=180°\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e6">
+    <header class="exh"><span class="exn">3.7 · Teorema del seno</span>
+      <button class="done" data-id="e6" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Un globo aerostático está sujeto a dos estacas \(P\) y \(Q\) fijadas en el suelo, a \(150\ \text{m}\) una de la otra. Las cuerdas forman con el suelo ángulos de \(52°\) en \(P\) y de \(67°\) en \(Q\). Calcule la longitud de ambas cuerdas.</p>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Globo G sujeto a las estacas P y Q separadas 150 metros, con ángulos de 52 y 67 grados">
+<polygon points="48.7,145.0 181.3,145.0 134.6,35.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="181.3" y1="145.0" x2="134.6" y2="35.0" stroke="var(--blue)" stroke-width="2.5"/>
+<line x1="48.7" y1="145.0" x2="134.6" y2="35.0" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="38.0" y="154.4" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">P</text>
+<text x="191.5" y="155.3" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">Q</text>
+<text x="136.7" y="27.2" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">G</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">150 m</text>
+<text x="85.3" y="85.1" text-anchor="end" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">PG = ?</text>
+<text x="165.3" y="90.9" text-anchor="start" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">QG = ?</text>
+<path d="M66.7,145.0 A18,18 0 0 0 59.8,130.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="75.3" y="136.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">52°</text>
+<path d="M163.3,145.0 A18,18 0 0 1 174.3,128.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="159.6" y="134.6" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">67°</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Se conocen dos ángulos y el lado entre ellos (150 m). Se calcula el ángulo en el globo con la suma de 180°, y así el lado de 150 m queda con su ángulo opuesto: eso permite usar el teorema del seno.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>Ángulo en el globo</h4>
+<div class="m">$$\begin{aligned}G&=180°-52°-67°\\G&=61°\end{aligned}$$</div>
+<h4>Cuerda \(PG\)</h4>
+<p>\(PG\) está frente al ángulo de \(67°\) (en \(Q\)).</p>
+<div class="m">$$\begin{aligned}\frac{PG}{\operatorname{sen}(67°)}&=\frac{150}{\operatorname{sen}(61°)}\\PG&=\frac{150\cdot\operatorname{sen}(67°)}{\operatorname{sen}(61°)}\\PG&\approx157{,}87\ \text{m}\end{aligned}$$</div>
+<h4>Cuerda \(QG\)</h4>
+<p>\(QG\) está frente al ángulo de \(52°\) (en \(P\)).</p>
+<div class="m">$$\begin{aligned}\frac{QG}{\operatorname{sen}(52°)}&=\frac{150}{\operatorname{sen}(61°)}\\QG&=\frac{150\cdot\operatorname{sen}(52°)}{\operatorname{sen}(61°)}\\QG&\approx135{,}15\ \text{m}\end{aligned}$$</div>
+<p><span class="ok">∴ Las cuerdas miden 157,87 m y 135,15 m.</span></p>
+<div class="ck">Ojo con cuál ángulo va con cada cuerda: cada lado se divide por el seno del ángulo que tiene <b>enfrente</b>, no del que toca.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e24">
+    <header class="exh"><span class="exn">3.8 · Teorema del seno</span>
+      <button class="done" data-id="e24" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Dos torres de vigilancia, \(A\) y \(B\), están separadas por \(12\ \text{km}\). Ambas detectan un dron en el punto \(C\). La torre \(A\) mide un ángulo \(\angle CAB=48°\) y la torre \(B\) mide \(\angle CBA=57°\).</p>
+<ol class="qs"><li><span class="ql">(a)</span> Determine el tercer ángulo \(\angle ACB\).</li><li><span class="ql">(b)</span> Calcule la distancia desde la torre \(A\) hasta el dron.</li><li><span class="ql">(c)</span> Calcule la distancia desde la torre \(B\) hasta el dron.</li><li><span class="ql">(d)</span> ¿A qué distancia perpendicular se encuentra el dron de la línea recta que une las dos torres?</li></ol>
+<svg class="tri" viewBox="0 0 230 170" role="img" aria-label="Torres A y B separadas 12 kilómetros, dron en C, con ángulos de 48 y 57 grados">
+<polygon points="30.0,145.0 200.0,145.0 128.8,35.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="145.0" x2="128.8" y2="35.3" stroke="var(--blue)" stroke-width="2.5"/>
+<line x1="30.0" y1="145.0" x2="128.8" y2="35.3" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="18.9" y="153.5" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">A</text>
+<text x="210.9" y="154.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">B</text>
+<text x="130.3" y="27.4" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">C</text>
+<text x="115.0" y="165.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">12 km</text>
+<text x="73.5" y="84.8" text-anchor="end" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">b = ?</text>
+<text x="171.1" y="85.8" text-anchor="start" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">a = ?</text>
+<path d="M48.0,145.0 A18,18 0 0 0 42.0,131.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="59.2" y="136.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">48°</text>
+<path d="M182.0,145.0 A18,18 0 0 1 190.2,129.9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<text x="176.1" y="136.0" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">57°</text>
+<path d="M116.8,48.7 A18,18 0 0 0 138.6,50.4" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="126.8" y="65.2" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="12">?</text>
+</svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Es igual al problema del incendio del taller. Se conocen dos ángulos y el lado entre ellos: primero se saca el tercer ángulo, y así cada lado queda con su ángulo de enfrente para usar el teorema del seno. La distancia perpendicular forma un triángulo rectángulo, donde también se puede usar el seno (con el ángulo recto de 90°).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a) Tercer ángulo</h4>
+<div class="m">$$\begin{aligned}A+B+C&=180°\\48°+57°+C&=180°\\C&=180°-48°-57°\\C&=75°\end{aligned}$$</div>
+<h4>(b) Distancia de \(A\) al dron</h4>
+<p>Es el lado \(b\), frente al ángulo \(B=57°\).</p>
+<div class="m">$$\begin{aligned}\frac{b}{\operatorname{sen}(B)}&=\frac{c}{\operatorname{sen}(C)}\\\frac{b}{\operatorname{sen}(57°)}&=\frac{12}{\operatorname{sen}(75°)}\\b&=\frac{12\cdot\operatorname{sen}(57°)}{\operatorname{sen}(75°)}\\b&\approx10{,}42\ \text{km}\end{aligned}$$</div>
+<h4>(c) Distancia de \(B\) al dron</h4>
+<p>Es el lado \(a\), frente al ángulo \(A=48°\).</p>
+<div class="m">$$\begin{aligned}\frac{a}{\operatorname{sen}(A)}&=\frac{c}{\operatorname{sen}(C)}\\\frac{a}{\operatorname{sen}(48°)}&=\frac{12}{\operatorname{sen}(75°)}\\a&=\frac{12\cdot\operatorname{sen}(48°)}{\operatorname{sen}(75°)}\\a&\approx9{,}23\ \text{km}\end{aligned}$$</div>
+<h4>(d) Distancia perpendicular</h4>
+<p>Bajo una línea recta \(h\) desde el dron hasta \(AB\). Se forma un triángulo rectángulo con el lado \(a=9{,}23\), el ángulo de \(57°\) en \(B\) y un ángulo de \(90°\) abajo. La \(h\) está frente a \(57°\) y el lado \(a\) frente a \(90°\):</p>
+<div class="m">$$\begin{aligned}\frac{h}{\operatorname{sen}(57°)}&=\frac{9{,}23}{\operatorname{sen}(90°)}\\h&=\frac{9{,}23\cdot\operatorname{sen}(57°)}{1}\\h&\approx7{,}74\ \text{km}\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 75°. (b) 10,42 km. (c) 9,23 km. (d) El dron está a 7,74 km de la línea entre las torres.</span></p>
+<div class="ck">\(\operatorname{sen}(90°)=1\). Por eso en (d) basta con multiplicar: \(h=a\cdot\operatorname{sen}(B)\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e25">
+    <header class="exh"><span class="exn">3.9 · Teorema del coseno</span>
+      <button class="done" data-id="e25" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Dos barcos zarpan del mismo puerto \(P\) al mismo tiempo. El barco 1 navega en dirección Norte 40° Este a 18 nudos. El barco 2 navega en dirección Sur 60° Este a 12 nudos.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Determine el ángulo formado entre sus rutas al salir del puerto.</li><li><span class="ql">(b)</span> Usando el teorema del coseno, determine la distancia (en millas náuticas) entre los barcos después de 2,5 horas.</li><li><span class="ql">(c)</span> Encuentre el ángulo interior del triángulo medido desde la posición del barco 1.</li><li><span class="ql">(d)</span> Si el barco 2 tuviera una avería en ese instante, ¿qué rumbo debería tomar el barco 1 para ir a rescatarlo en línea recta?</li></ol>
+<svg class="tri" style="max-width:420px" viewBox="0 0 260 245" role="img" aria-label="Puerto P con la línea norte-sur punteada; barco 1 hacia el norte 40 grados este a 45 millas, barco 2 hacia el sur 60 grados este a 30 millas, 80 grados entre las rutas y la distancia d entre los barcos"><line x1="70" y1="10" x2="70" y2="238" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><text x="62.0" y="20.0" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">N</text><text x="62.0" y="236.0" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">S</text><polygon points="70,140 156.8,36.6 147.9,185.0" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="156.8" y1="36.6" x2="147.9" y2="185.0" stroke="var(--blue)" stroke-width="2.6"/><path d="M70.0,114.0 A26,26 0 0 1 86.7,120.1" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="89.7" y="105.1" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">40°</text><path d="M70.0,166.0 A26,26 0 0 0 92.5,153.0" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="89.7" y="182.9" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">60°</text><path d="M98.3,106.3 A44,44 0 0 1 108.1,162.0" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="129.1" y="133.6" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">80°</text><path d="M141.3,55.0 A24,24 0 0 0 155.4,60.5" fill="none" stroke="var(--blue)" stroke-width="1.8"/><text x="136.5" y="81.5" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="13">B</text><text x="60.0" y="145.0" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">P</text><text x="164.8" y="32.6" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">B₁</text><text x="155.9" y="199.0" text-anchor="start" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">B₂</text><text x="104.2" y="80.6" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">45</text><text x="120.1" y="192.4" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="13">30</text><text x="164.4" y="114.8" text-anchor="start" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" font-size="13">d = ?</text></svg></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al problema de los barcos del taller. Con las direcciones se saca el ángulo entre las rutas. Con velocidad × tiempo salen los dos lados, y después la distancia con el coseno. El ángulo en el barco 1 sale con el coseno, reemplazando y despejando, y el rumbo se arma con ese ángulo.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a) Ángulo entre las rutas</h4>
+<p>Se dibuja la línea norte-sur punteada en el puerto. N 40° E se mide 40° desde el norte hacia el este, y S 60° E se mide 60° desde el sur hacia el este. Entre norte y sur hay 180°, así que el ángulo entre las dos rutas es lo que queda:</p>
+<div class="m">$$\begin{aligned}P&=180°-40°-60°\\P&=80°\end{aligned}$$</div>
+<h4>(b) Distancia entre los barcos</h4>
+<p>Primero cada lado (distancia = velocidad · tiempo):</p>
+<div class="m">$$\begin{aligned}d_1&=18\cdot2{,}5=45\ \text{millas}\\d_2&=12\cdot2{,}5=30\ \text{millas}\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}d^2&=45^2+30^2-2\cdot45\cdot30\cdot\cos(80°)\\d&=\sqrt{45^2+30^2-2\cdot45\cdot30\cdot\cos(80°)}\\d&\approx49{,}56\ \text{millas}\end{aligned}$$</div>
+<h4>(c) Ángulo en el barco 1</h4>
+<p>Llamo \(B\) al ángulo en el barco 1. El lado de enfrente es el del barco 2 (30). Reemplazo y despejo:</p>
+<div class="m">$$\begin{aligned}30^2&=45^2+49{,}56^2-2\cdot45\cdot49{,}56\cos(B)\\900&=2\,025+2\,456{,}19-4\,460{,}40\cos(B)\\900-2\,025-2\,456{,}19&=-4\,460{,}40\cos(B)\\-3\,581{,}19&=-4\,460{,}40\cos(B)\\\frac{-3\,581{,}19}{-4\,460{,}40}&=\cos(B)\\0{,}8029&=\cos(B)\qquad /\cos^{-1}\\36{,}59°&=B\end{aligned}$$</div>
+<h4>(d) Rumbo del barco 1</h4>
+<p>Desde el barco 1, el puerto está hacia el Sur 40° Oeste (es la ruta de ida, al revés). El barco 2 está \(36{,}59°\) más hacia el Este que el puerto, así que el rumbo queda a:</p>
+<div class="m">$$\begin{aligned}40°-36{,}59°&=3{,}41°\end{aligned}$$</div>
+<p>Como 36,59° es menor que 40°, el rumbo sigue quedando hacia el Oeste de la línea sur.</p>
+<p><span class="ok">∴ (a) 80°. (b) 49,56 millas náuticas. (c) 36,59°. (d) El barco 1 debe tomar rumbo S 3,41° O.</span></p>
+<div class="ck">Comprobación del triángulo: el ángulo en el barco 2 es \(180°-80°-36{,}59°=63{,}41°\), y el lado más largo (\(d=49{,}56\)) queda frente al ángulo más grande (80°).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  </div>
+</section>
+
+<section class="item band" id="exponencial">
+  <div class="ih">
+    <div class="big" aria-hidden="true">4</div>
+    <div><p class="lab">Tema 4</p><h2>Función exponencial</h2><p class="task">Modelos \(f(t)=C\cdot b^t\) y con base \(e\): valor inicial, tasa, evaluar y despejar el tiempo con logaritmo.</p></div>
+    <div class="meth"><p class="lab">Cómo se hace</p><ul><li>\(C\) es el valor inicial: \(f(0)=C\).</li><li>\(b>1\): crece un \((b-1)\cdot100\%\). \(b<1\): baja un \((1-b)\cdot100\%\).</li><li>Aumenta \(r\%\): \(b=1+\frac{{r}}{{100}}\). Disminuye \(r\%\): \(b=1-\frac{{r}}{{100}}\).</li><li>Para despejar \(t\): aislar la potencia, aplicar \(\ln\), bajar el exponente y despejar.</li><li>\(\ln(b^t)=t\cdot\ln(b)\) y \(\ln(e^x)=x\).</li></ul></div>
+  </div>
+  <div class="exs">
+  <article class="ex" id="e18">
+    <header class="exh"><span class="exn">4.1</span>
+      <button class="done" data-id="e18" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>La población de ciervos de una reserva se modela con \(P(t)=150\cdot(1{,}12)^t\), donde \(t\) son los años desde su introducción.</p>
+<ol class="qs"><li><span class="ql">(a)</span> ¿Cuántos ciervos se introdujeron inicialmente?</li><li><span class="ql">(b)</span> ¿Cuál es la tasa porcentual de crecimiento anual?</li><li><span class="ql">(c)</span> ¿Cuántos ciervos habrá a los 5 años? (Redondee al entero)</li><li><span class="ql">(d)</span> ¿En cuántos años la población llegará a 600 ciervos?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>El modelo es \(P(t)=C\cdot b^t\): \(C\) es la cantidad inicial y \(b\) el factor. Si \(b>1\) crece y la tasa es \((b-1)\cdot100\%\). En (c) se evalúa (imagen) y en (d) se despeja \(t\) con logaritmo (preimagen).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}P(0)&=150\cdot(1{,}12)^0\\&=150\cdot1\\&=150\ \text{ciervos}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}b&=1{,}12=1+0{,}12\\\text{tasa}&=0{,}12\cdot100\%=12\%\ \text{anual}\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}P(5)&=150\cdot(1{,}12)^5\\&=150\cdot1{,}7623\\&\approx264\ \text{ciervos}\end{aligned}$$</div>
+<h4>(d)</h4>
+<div class="m">$$\begin{aligned}600&=150\cdot(1{,}12)^t\\\frac{600}{150}&=(1{,}12)^t\\4&=(1{,}12)^t\qquad /\ln\\\ln(4)&=\ln\left((1{,}12)^t\right)\\\ln(4)&=t\cdot\ln(1{,}12)\\\frac{\ln(4)}{\ln(1{,}12)}&=t\\\frac{1{,}3863}{0{,}1133}&=t\\12{,}23&\approx t\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 150 ciervos. (b) 12 % anual. (c) 264 ciervos. (d) En 12,23 años.</span></p>
+<div class="ck">Comprobación de (d): \(150\cdot(1{,}12)^{12{,}23}\approx600\).</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e19">
+    <header class="exh"><span class="exn">4.2</span>
+      <button class="done" data-id="e19" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>El valor de una máquina industrial (en pesos) después de \(t\) años de uso es \(V(t)=12\,000\,000\cdot(0{,}85)^t\).</p>
+<ol class="qs"><li><span class="ql">(a)</span> ¿Cuál fue el precio de compra inicial?</li><li><span class="ql">(b)</span> ¿Cuál es el porcentaje de depreciación anual?</li><li><span class="ql">(c)</span> Calcule el valor de la máquina a los 5 años.</li><li><span class="ql">(d)</span> ¿Después de cuántos años la máquina valdrá $3.000.000?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Es un decaimiento porque \(b=0{,}85<1\). El porcentaje que se pierde cada año es \((1-b)\cdot100\%\). La pregunta (d) se resuelve con logaritmo.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}V(0)&=12\,000\,000\cdot(0{,}85)^0\\&=\$12\,000\,000\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}1-0{,}85&=0{,}15\\0{,}15\cdot100\%&=15\%\ \text{anual}\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}V(5)&=12\,000\,000\cdot(0{,}85)^5\\&=12\,000\,000\cdot0{,}4437\\&\approx\$5\,324\,464\end{aligned}$$</div>
+<h4>(d)</h4>
+<div class="m">$$\begin{aligned}3\,000\,000&=12\,000\,000\cdot(0{,}85)^t\\\frac{3\,000\,000}{12\,000\,000}&=(0{,}85)^t\\0{,}25&=(0{,}85)^t\qquad /\ln\\\ln(0{,}25)&=t\cdot\ln(0{,}85)\\\frac{\ln(0{,}25)}{\ln(0{,}85)}&=t\\\frac{-1{,}3863}{-0{,}1625}&=t\\8{,}53&\approx t\end{aligned}$$</div>
+<p><span class="ok">∴ (a) $12.000.000. (b) 15 % anual. (c) $5.324.464. (d) Después de 8,53 años.</span></p>
+<div class="ck">Los dos logaritmos de (d) son negativos (porque 0,25 y 0,85 son menores que 1), y al dividirlos el resultado queda positivo.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e20">
+    <header class="exh"><span class="exn">4.3</span>
+      <button class="done" data-id="e20" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Un cultivo de laboratorio comienza con 1.200 células y su número aumenta un 20 % cada hora.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Construya el modelo \(N(t)=N_0\cdot b^t\).</li><li><span class="ql">(b)</span> ¿Cuántas células habrá después de 6 horas?</li><li><span class="ql">(c)</span> ¿En cuántas horas el cultivo llegará a 10.000 células?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Para construir el modelo: \(N_0\) es la cantidad inicial, y si aumenta un \(r\%\), el factor es \(b=1+\frac{r}{100}\). Si disminuyera, sería \(b=1-\frac{r}{100}\).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}N_0&=1\,200\\b&=1+0{,}20=1{,}2\\N(t)&=1\,200\cdot(1{,}2)^t\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}N(6)&=1\,200\cdot(1{,}2)^6\\&=1\,200\cdot2{,}9860\\&\approx3\,583\ \text{células}\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}10\,000&=1\,200\cdot(1{,}2)^t\\\frac{10\,000}{1\,200}&=(1{,}2)^t\\8{,}3333&=(1{,}2)^t\qquad /\ln\\\ln(8{,}3333)&=t\cdot\ln(1{,}2)\\\frac{\ln(8{,}3333)}{\ln(1{,}2)}&=t\\\frac{2{,}1203}{0{,}1823}&=t\\11{,}63&\approx t\end{aligned}$$</div>
+<p><span class="ok">∴ (a) \(N(t)=1\,200\cdot(1{,}2)^t\). (b) 3.583 células. (c) En 11,63 horas.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e21">
+    <header class="exh"><span class="exn">4.4</span>
+      <button class="done" data-id="e21" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Un automóvil nuevo se compra en $15.000.000 y pierde un 10 % de su valor cada año.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Encuentre la función \(V(t)=C\cdot b^t\).</li><li><span class="ql">(b)</span> ¿Cuál será el valor del auto a los 3 años?</li><li><span class="ql">(c)</span> ¿En cuántos años el auto valdrá la mitad de su precio inicial?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Pierde un 10 %, así que cada año conserva el 90 %: \(b=1-0{,}10=0{,}90\). La mitad del precio es $7.500.000.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}C&=15\,000\,000\\b&=1-0{,}10=0{,}90\\V(t)&=15\,000\,000\cdot(0{,}90)^t\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}V(3)&=15\,000\,000\cdot(0{,}90)^3\\&=15\,000\,000\cdot0{,}729\\&=\$10\,935\,000\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}7\,500\,000&=15\,000\,000\cdot(0{,}90)^t\\\frac{7\,500\,000}{15\,000\,000}&=(0{,}90)^t\\0{,}5&=(0{,}90)^t\qquad /\ln\\\ln(0{,}5)&=t\cdot\ln(0{,}90)\\\frac{\ln(0{,}5)}{\ln(0{,}90)}&=t\\\frac{-0{,}6931}{-0{,}1054}&=t\\6{,}58&\approx t\end{aligned}$$</div>
+<p><span class="ok">∴ (a) \(V(t)=15\,000\,000\cdot(0{,}90)^t\). (b) $10.935.000. (c) En 6,58 años.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e22">
+    <header class="exh"><span class="exn">4.5</span>
+      <button class="done" data-id="e22" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Tras un trabajo pesado, la temperatura de un procesador (en °C) baja según \(T(t)=20+60\cdot e^{-0{,}2t}\), con \(t\) en minutos.</p>
+<ol class="qs"><li><span class="ql">(a)</span> ¿Cuál era la temperatura al terminar el trabajo (\(t=0\))?</li><li><span class="ql">(b)</span> ¿Qué temperatura tendrá a los 5 minutos?</li><li><span class="ql">(c)</span> ¿En cuántos minutos llegará a 35 °C?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Es un modelo con base \(e\). Antes de aplicar \(\ln\) hay que aislar la potencia: primero se resta el 20 y después se divide por 60. Como \(\ln(e^x)=x\), el exponente baja directo.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}T(0)&=20+60\cdot e^{0}\\&=20+60\cdot1\\&=80\ °\text{C}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}T(5)&=20+60\cdot e^{-0{,}2\cdot5}\\&=20+60\cdot e^{-1}\\&=20+60\cdot0{,}3679\\&=20+22{,}07\\&\approx42{,}07\ °\text{C}\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}35&=20+60\cdot e^{-0{,}2t}\\35-20&=60\cdot e^{-0{,}2t}\\15&=60\cdot e^{-0{,}2t}\\\frac{15}{60}&=e^{-0{,}2t}\\0{,}25&=e^{-0{,}2t}\qquad /\ln\\\ln(0{,}25)&=-0{,}2t\\\frac{\ln(0{,}25)}{-0{,}2}&=t\\\frac{-1{,}3863}{-0{,}2}&=t\\6{,}93&\approx t\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 80 °C. (b) 42,07 °C. (c) En 6,93 minutos.</span></p>
+<div class="ck">Error típico: aplicar \(\ln\) antes de aislar. Primero se deja \(e^{-0{,}2t}\) sola.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e23">
+    <header class="exh"><span class="exn">4.6</span>
+      <button class="done" data-id="e23" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Una sustancia radiactiva tiene una masa inicial de 800 g y se reduce a la mitad cada 5 años. Su masa es \(M(t)=800\cdot(0{,}5)^{t/5}\), con \(t\) en años.</p>
+<ol class="qs"><li><span class="ql">(a)</span> ¿Cuánta masa quedará a los 15 años?</li><li><span class="ql">(b)</span> ¿En cuántos años quedarán 50 g?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>En el exponente aparece \(t/5\) porque se reduce a la mitad cada 5 años. Se resuelve igual que los otros: evaluar en (a) y logaritmo en (b).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}M(15)&=800\cdot(0{,}5)^{15/5}\\&=800\cdot(0{,}5)^3\\&=800\cdot0{,}125\\&=100\ \text{g}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}50&=800\cdot(0{,}5)^{t/5}\\\frac{50}{800}&=(0{,}5)^{t/5}\\0{,}0625&=(0{,}5)^{t/5}\qquad /\ln\\\ln(0{,}0625)&=\frac{t}{5}\cdot\ln(0{,}5)\\\frac{\ln(0{,}0625)}{\ln(0{,}5)}&=\frac{t}{5}\\\frac{-2{,}7726}{-0{,}6931}&=\frac{t}{5}\\4&=\frac{t}{5}\\t&=4\cdot5=20\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 100 g. (b) En 20 años.</span></p>
+<div class="ck">Comprobación: cada 5 años se divide por 2: \(800\to400\to200\to100\to50\). Son 4 mitades: \(4\cdot5=20\) años.</div>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e26">
+    <header class="exh"><span class="exn">4.7</span>
+      <button class="done" data-id="e26" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>La respuesta de voltaje de un sensor inductivo de una cinta transportadora es \(V(t)=12\cdot\left(1-e^{-0{,}5t}\right)\), en voltios, donde \(t\) es el tiempo en segundos desde que detecta una pieza.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Evalúe el voltaje para \(t=0\), \(t=2\) y \(t=4\) segundos.</li><li><span class="ql">(b)</span> ¿A qué valor tiende el voltaje cuando el tiempo crece indefinidamente (\(t\to\infty\))?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al ejercicio 1 de la guía. En (a) se reemplaza \(t\): primero se calcula la potencia de \(e\), después se resta de 1 y al final se multiplica por 12. En (b), cuando \(t\) crece, \(e^{-0{,}5t}\) se acerca a 0.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}V(0)&=12\cdot(1-e^{0})=12\cdot(1-1)=0\ \text{V}\\V(2)&=12\cdot(1-e^{-1})=12\cdot(1-0{,}3679)=12\cdot0{,}6321\approx7{,}59\ \text{V}\\V(4)&=12\cdot(1-e^{-2})=12\cdot(1-0{,}1353)=12\cdot0{,}8647\approx10{,}38\ \text{V}\end{aligned}$$</div>
+<h4>(b)</h4>
+<p>Si \(t\to\infty\), entonces \(e^{-0{,}5t}\to0\):</p>
+<div class="m">$$\begin{aligned}V&\to12\cdot(1-0)=12\ \text{V}\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 0 V, 7,59 V y 10,38 V. (b) El voltaje se estabiliza en 12 V.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e27">
+    <header class="exh"><span class="exn">4.8</span>
+      <button class="done" data-id="e27" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>La temperatura de un motor en una celda robótica se modela con \(T(t)=20+30\cdot2^{0{,}1t}\), en °C, donde \(t\) es el tiempo de operación en minutos.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Determine el tiempo \(t\) (preimagen) para el cual la temperatura alcanza los 65 °C.</li><li><span class="ql">(b)</span> Si la protección térmica apaga el motor a los 140 °C, ¿cuánto tiempo pasará antes del apagado?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al ejercicio 2 de la guía. Primero se resta el 20, después se divide por 30 y así queda sola la potencia. En (a) se aplica \(\ln\). En (b) las bases quedan iguales, así que se igualan los exponentes (también se podría hacer con \(\ln\)).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}20+30\cdot2^{0{,}1t}&=65\\30\cdot2^{0{,}1t}&=45\\2^{0{,}1t}&=1{,}5\qquad /\ln\\0{,}1t\cdot\ln(2)&=\ln(1{,}5)\\t&=\frac{\ln(1{,}5)}{0{,}1\cdot\ln(2)}\\t&=\frac{0{,}4055}{0{,}0693}\\t&\approx5{,}85\ \text{minutos}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}20+30\cdot2^{0{,}1t}&=140\\30\cdot2^{0{,}1t}&=120\\2^{0{,}1t}&=4\\2^{0{,}1t}&=2^{2}\\0{,}1t&=2\\t&=\frac{2}{0{,}1}=20\ \text{minutos}\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 5,85 minutos. (b) 20 minutos.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e28">
+    <header class="exh"><span class="exn">4.9</span>
+      <button class="done" data-id="e28" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>Considere la función \(f(x)=2\cdot3^{x-1}-18\).</p>
+<ol class="qs"><li><span class="ql">(a)</span> Determine las intersecciones con los ejes \(X\) e \(Y\).</li><li><span class="ql">(b)</span> Identifique la asíntota horizontal, el dominio y el recorrido.</li><li><span class="ql">(c)</span> Bosqueje la gráfica indicando los puntos obtenidos.</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al ejercicio 3 de la guía. Con el eje \(Y\) se reemplaza \(x=0\). Con el eje \(X\) se iguala \(f(x)=0\). La asíntota es el número que está sumando o restando afuera de la potencia.</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a) Intersecciones</h4>
+<p>Eje \(Y\) (\(x=0\)):</p>
+<div class="m">$$\begin{aligned}f(0)&=2\cdot3^{0-1}-18\\&=2\cdot\tfrac{1}{3}-18\\&\approx0{,}67-18=-17{,}33\end{aligned}$$</div>
+<p>Punto \((0;\,-17{,}33)\).</p>
+<p>Eje \(X\) (\(f(x)=0\)):</p>
+<div class="m">$$\begin{aligned}2\cdot3^{x-1}-18&=0\\2\cdot3^{x-1}&=18\\3^{x-1}&=9\\3^{x-1}&=3^{2}\\x-1&=2\\x&=3\end{aligned}$$</div>
+<p>Punto \((3;\,0)\).</p>
+<h4>(b) Asíntota, dominio y recorrido</h4>
+<div class="m">$$\begin{aligned}\text{Asíntota: }&y=-18\\\text{Dominio: }&\mathbb{R}\\\text{Recorrido: }&\left]-18,\,\infty\right[\end{aligned}$$</div>
+<h4>(c) Gráfica</h4>
+<p>Curva creciente que pasa por \((0;\,-17{,}33)\) y \((3;\,0)\), y que hacia la izquierda se acerca a \(y=-18\) sin tocarla.</p>
+<svg class="tri" viewBox="0 0 300 200" role="img" aria-label="Gráfica creciente de f(x) igual a 2 por 3 elevado a x menos 1, menos 18, con asíntota en y igual a menos 18"><line x1="20.0" y1="122.7" x2="280.0" y2="122.7" stroke="currentColor" stroke-width="1"/><line x1="103.9" y1="185.0" x2="103.9" y2="15.0" stroke="currentColor" stroke-width="1"/><line x1="20.0" y1="173.7" x2="280.0" y2="173.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><polyline points="20.0,173.5 22.2,173.4 24.3,173.4 26.5,173.4 28.7,173.4 30.8,173.4 33.0,173.4 35.2,173.4 37.3,173.3 39.5,173.3 41.7,173.3 43.8,173.3 46.0,173.3 48.2,173.2 50.3,173.2 52.5,173.2 54.7,173.1 56.8,173.1 59.0,173.1 61.2,173.0 63.3,173.0 65.5,173.0 67.7,172.9 69.8,172.9 72.0,172.8 74.2,172.8 76.3,172.7 78.5,172.7 80.7,172.6 82.8,172.6 85.0,172.5 87.2,172.4 89.3,172.4 91.5,172.3 93.7,172.2 95.8,172.1 98.0,172.0 100.2,172.0 102.3,171.9 104.5,171.7 106.7,171.6 108.8,171.5 111.0,171.4 113.2,171.3 115.3,171.1 117.5,171.0 119.7,170.8 121.8,170.6 124.0,170.5 126.2,170.3 128.3,170.1 130.5,169.9 132.7,169.7 134.8,169.4 137.0,169.2 139.2,168.9 141.3,168.6 143.5,168.3 145.7,168.0 147.8,167.7 150.0,167.3 152.2,167.0 154.3,166.6 156.5,166.2 158.7,165.7 160.8,165.3 163.0,164.8 165.2,164.3 167.3,163.7 169.5,163.1 171.7,162.5 173.8,161.9 176.0,161.2 178.2,160.4 180.3,159.7 182.5,158.8 184.7,158.0 186.8,157.1 189.0,156.1 191.2,155.1 193.3,154.0 195.5,152.8 197.7,151.6 199.8,150.3 202.0,149.0 204.2,147.5 206.3,146.0 208.5,144.4 210.7,142.7 212.8,140.9 215.0,138.9 217.2,136.9 219.3,134.8 221.5,132.5 223.7,130.1 225.8,127.6 228.0,124.9 230.2,122.0 232.3,119.0 234.5,115.8 236.7,112.4 238.8,108.8 241.0,105.1 243.2,101.0 245.3,96.8 247.5,92.3 249.7,87.6 251.8,82.5 254.0,77.2 256.2,71.6 258.3,65.6 260.5,59.3 262.7,52.6 264.8,45.6 267.0,38.1 269.2,30.2 271.3,21.8" fill="none" stroke="var(--blue)" stroke-width="2.5"/><circle cx="103.9" cy="171.8" r="3.5" fill="currentColor"/><text x="109.9" y="185.8" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">(0; −17,33)</text><circle cx="229.7" cy="122.7" r="3.5" fill="currentColor"/><text x="235.7" y="116.7" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">(3; 0)</text><text x="276.0" y="167.7" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">y = −18</text><text x="278.0" y="136.7" text-anchor="end" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">x</text><text x="109.9" y="27.0" fill="currentColor" font-family="IBM Plex Sans, sans-serif" font-size="12">y</text></svg>
+<p><span class="ok">∴ Cortes: \((0;\,-17{,}33)\) y \((3;\,0)\). Asíntota \(y=-18\). Dominio \(\mathbb{R}\). Recorrido \(]-18,\,\infty[\).</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e29">
+    <header class="exh"><span class="exn">4.10</span>
+      <button class="done" data-id="e29" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>En un circuito temporizador RC conectado a una entrada de un PLC, la corriente es \(I(t)=60\cdot e^{-0{,}2t}\), en mA, donde \(t\) es el tiempo en milisegundos.</p>
+<ol class="qs"><li><span class="ql">(a)</span> ¿Cuál es la corriente inicial (\(t=0\))?</li><li><span class="ql">(b)</span> Calcule la corriente a los \(t=5\) ms.</li><li><span class="ql">(c)</span> ¿En qué instante la corriente baja a 15 mA?</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al ejercicio 4 de la guía. Como la base es \(e\), al aplicar \(\ln\) el exponente queda solo: \(\ln(e^x)=x\).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}I(0)&=60\cdot e^{0}=60\ \text{mA}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}I(5)&=60\cdot e^{-0{,}2\cdot5}\\&=60\cdot e^{-1}\\&=60\cdot0{,}3679\\&\approx22{,}07\ \text{mA}\end{aligned}$$</div>
+<h4>(c)</h4>
+<div class="m">$$\begin{aligned}60\cdot e^{-0{,}2t}&=15\\e^{-0{,}2t}&=\frac{15}{60}\\e^{-0{,}2t}&=0{,}25\qquad /\ln\\-0{,}2t&=\ln(0{,}25)\\t&=\frac{-1{,}3863}{-0{,}2}\\t&\approx6{,}93\ \text{ms}\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 60 mA. (b) 22,07 mA. (c) A los 6,93 ms.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  <article class="ex" id="e30">
+    <header class="exh"><span class="exn">4.11</span>
+      <button class="done" data-id="e30" aria-pressed="false"><span class="box"></span>Lo hice</button></header>
+    <div class="stm"><p>La velocidad de un robot móvil (AGV) durante su aceleración es \(v(t)=3\cdot\left(1-e^{-2t}\right)\), en m/s, con \(t\ge0\) en segundos.</p>
+<ol class="qs"><li><span class="ql">(a)</span> Halle la velocidad a los 0,8 segundos.</li><li><span class="ql">(b)</span> Determine el tiempo necesario para que el robot alcance el 95 % de su velocidad máxima.</li></ol></div>
+    <details class="sol">
+      <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
+      <div class="solb">
+<div class="expl"><span class="tag">Explicación</span><p>Igual al ejercicio 5 de la guía. La velocidad máxima es 3 m/s (cuando \(e^{-2t}\) llega a 0). Para (b) se saca el 95 % de 3, se iguala y se despeja la potencia antes de aplicar \(\ln\).</p></div>
+<div class="proc"><span class="tag">Proceso en hoja</span>
+<h4>(a)</h4>
+<div class="m">$$\begin{aligned}v(0{,}8)&=3\cdot\left(1-e^{-2\cdot0{,}8}\right)\\&=3\cdot\left(1-e^{-1{,}6}\right)\\&=3\cdot(1-0{,}2019)\\&\approx2{,}39\ \text{m/s}\end{aligned}$$</div>
+<h4>(b)</h4>
+<div class="m">$$\begin{aligned}0{,}95\cdot3&=2{,}85\ \text{m/s}\end{aligned}$$</div>
+<div class="m">$$\begin{aligned}3\cdot\left(1-e^{-2t}\right)&=2{,}85\\1-e^{-2t}&=\frac{2{,}85}{3}\\1-e^{-2t}&=0{,}95\\-e^{-2t}&=0{,}95-1\\e^{-2t}&=0{,}05\qquad /\ln\\-2t&=\ln(0{,}05)\\t&=\frac{-2{,}9957}{-2}\\t&\approx1{,}50\ \text{s}\end{aligned}$$</div>
+<p><span class="ok">∴ (a) 2,39 m/s. (b) 1,50 segundos.</span></p>
+</div>
+      </div>
+    </details>
+  </article>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Ejercicios basados en las clases y guías del profe (Unidades 2, 3 y 4). Resultados verificados reemplazando en las ecuaciones o con cálculo directo.</div></footer>
+<script>
+(function(){
+  var st={};
+  try{st=JSON.parse(localStorage.getItem('examdone2')||'{}')}catch(e){st={}}
+  function save(){try{localStorage.setItem('examdone2',JSON.stringify(st))}catch(e){}}
+  var btns=[].slice.call(document.querySelectorAll('.done'));
+  function upd(){
+    var n=0;
+    btns.forEach(function(b){var on=!!st[b.dataset.id];b.setAttribute('aria-pressed',on?'true':'false');if(on)n++});
+    document.getElementById('dn').textContent=n;
+    document.getElementById('bi').style.width=(n/btns.length*100)+'%';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){st[b.dataset.id]=!st[b.dataset.id];save();upd()})});
+  upd();
+})();
+</script>
+</body>
+</html>

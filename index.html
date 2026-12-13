@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN Clases — Prácticas de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#121212; --mid:#616161; --line:#E0E0E0; --soft:#F5F5F5; --blue:#1E4FD8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#FFFFFF; color:var(--ink); font-family:'IBM Plex Sans', serif; line-height:1.5; }
+  .wrap { max-width:1040px; margin:0 auto; padding:64px 24px 48px; display:grid; grid-template-columns:repeat(12,1fr); column-gap:24px; }
+  header { grid-column:1 / -1; border-bottom:2px solid var(--ink); padding-bottom:32px; margin-bottom:48px; position:relative; }
+  .tag { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mid); margin-bottom:16px; }
+  h1 { font-family:'Fraunces', serif; font-weight:900; font-size:clamp(56px, 11vw, 128px); line-height:.9; letter-spacing:-.03em; }
+  h1 span { color:var(--blue); }
+  .lead { max-width:56ch; margin-top:24px; font-size:18px; color:#424242; }
+  .count { position:absolute; right:0; bottom:32px; font-family:'Fraunces', serif; font-size:14px; color:var(--mid); }
+  .side { grid-column:1 / span 3; font-size:13px; color:var(--mid); }
+  .side p { border-top:1px solid var(--line); padding-top:16px; }
+  ol { grid-column:4 / -1; list-style:none; }
+  li a { display:grid; grid-template-columns:72px 1fr auto; align-items:baseline; gap:24px; padding:32px 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+  li a:hover .t { color:var(--blue); }
+  li a:hover .go { transform:translateX(6px); color:var(--blue); }
+  .n { font-family:'Fraunces', serif; font-size:40px; font-weight:400; color:#BDBDBD; line-height:1; }
+  .t { font-family:'Fraunces', serif; font-size:32px; font-weight:700; line-height:1.1; transition:color .2s; }
+  .d { margin-top:8px; font-size:15px; color:var(--mid); max-width:60ch; }
+  .go { font-size:24px; transition:transform .2s, color .2s; }
+  footer { grid-column:1 / -1; margin-top:64px; font-size:12px; color:#9E9E9E; letter-spacing:.08em; text-transform:uppercase; }
+  @media (max-width:720px) {
+    .side { display:none; } ol { grid-column:1 / -1; }
+    li a { grid-template-columns:48px 1fr; } .go { display:none; }
+    .n { font-size:28px; } .t { font-size:24px; } .count { position:static; margin-top:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="tag">INACAP Rancagua · Automatización y Robótica</p>
+    <h1>Prácticas<span>.</span></h1>
+    <p class="lead">Ejercicios para resolver en hoja y lápiz. Cada uno trae el proceso completo y la explicación escondidos hasta que los necesites.</p>
+    <p class="count">02 prácticas</p>
+  </header>
+
+  <aside class="side">
+    <p>Funciones y Matrices</p>
+  </aside>
+
+  <ol>
+    <li><a href="practica-examen/">
+      <span class="n">01</span>
+      <span><span class="t">Práctica para el examen</span>
+      <span class="d" style="display:block">Sistemas de 4 incógnitas por Gauss, sumatorias, teorema del seno y del coseno, función exponencial.</span></span>
+      <span class="go">→</span>
+    </a></li>
+    <li><a href="unidad-4/">
+      <span class="n">02</span>
+      <span><span class="t">Práctica Unidad 4</span>
+      <span class="d" style="display:block">Sucesiones, sumatorias, matrices, sistemas de ecuaciones y redes de flujo.</span></span>
+      <span class="go">→</span>
+    </a></li>
+  </ol>
+
+  <footer>Vicente Lertora</footer>
+</div>
+</body>
+</html>
