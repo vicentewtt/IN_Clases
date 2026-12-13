@@ -742,7 +742,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{
     <details class="sol">
       <summary><span class="sl">Ver proceso y explicación</span><span class="sh">Ocultar</span></summary>
       <div class="solb">
-<div class="expl"><span class="tag">Explicación</span><p>Es igual al problema del incendio del taller. Se conocen dos ángulos y el lado entre ellos: primero se saca el tercer ángulo, y así cada lado queda con su ángulo de enfrente para usar el teorema del seno. La distancia perpendicular forma un triángulo rectángulo, donde también se puede usar el seno (con el ángulo recto de 90°).</p></div>
+<div class="expl"><span class="tag">Explicación</span><p>Es igual al problema del incendio del taller. Se conocen dos ángulos y el lado entre ellos: primero se saca el tercer ángulo, y así cada lado queda con su ángulo de enfrente para usar el teorema del seno. La distancia perpendicular es la altura: lado inclinado por el seno del ángulo de abajo que toca ese lado.</p></div>
 <div class="proc"><span class="tag">Proceso en hoja</span>
 <h4>(a) Tercer ángulo</h4>
 <div class="m">$$\begin{aligned}A+B+C&=180°\\48°+57°+C&=180°\\C&=180°-48°-57°\\C&=75°\end{aligned}$$</div>
@@ -753,10 +753,16 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{
 <p>Es el lado \(a\), frente al ángulo \(A=48°\).</p>
 <div class="m">$$\begin{aligned}\frac{a}{\operatorname{sen}(A)}&=\frac{c}{\operatorname{sen}(C)}\\\frac{a}{\operatorname{sen}(48°)}&=\frac{12}{\operatorname{sen}(75°)}\\a&=\frac{12\cdot\operatorname{sen}(48°)}{\operatorname{sen}(75°)}\\a&\approx9{,}23\ \text{km}\end{aligned}$$</div>
 <h4>(d) Distancia perpendicular</h4>
-<p>Bajo una línea recta \(h\) desde el dron hasta \(AB\). Se forma un triángulo rectángulo con el lado \(a=9{,}23\), el ángulo de \(57°\) en \(B\) y un ángulo de \(90°\) abajo. La \(h\) está frente a \(57°\) y el lado \(a\) frente a \(90°\):</p>
-<div class="m">$$\begin{aligned}\frac{h}{\operatorname{sen}(57°)}&=\frac{9{,}23}{\operatorname{sen}(90°)}\\h&=\frac{9{,}23\cdot\operatorname{sen}(57°)}{1}\\h&\approx7{,}74\ \text{km}\end{aligned}$$</div>
+<p>La altura \(h\) baja derecho desde el dron hasta \(AB\) y parte el triángulo grande en dos triángulos rectángulos:</p>
+<p><b>Triángulo de la izquierda:</b> lado inclinado \(b\) y abajo el ángulo \(A\).<br><b>Triángulo de la derecha:</b> lado inclinado \(a\) y abajo el ángulo \(B\).</p>
+<p>Regla: lado inclinado por el seno del ángulo de abajo que toca ese mismo lado. \(b\) toca la esquina \(A\), así que va con \(\operatorname{sen}(A)\); \(a\) toca la esquina \(B\), así que va con \(\operatorname{sen}(B)\).</p>
+<p><b>Con el triángulo de la derecha:</b></p>
+<div class="m">$$\begin{aligned}h&=a\cdot\operatorname{sen}(B)\\h&=9{,}23\cdot\operatorname{sen}(57°)\\h&\approx7{,}74\ \text{km}\end{aligned}$$</div>
+<p><b>Con el triángulo de la izquierda:</b></p>
+<div class="m">$$\begin{aligned}h&=b\cdot\operatorname{sen}(A)\\h&=10{,}42\cdot\operatorname{sen}(48°)\\h&\approx7{,}74\ \text{km}\end{aligned}$$</div>
+<p>Las dos dan lo mismo, así que puedes usar cualquiera. Lo que no puedes hacer es mezclar, por ejemplo \(a\) con \(\operatorname{sen}(A)\), porque \(a\) no toca la esquina \(A\).</p>
 <p><span class="ok">∴ (a) 75°. (b) 10,42 km. (c) 9,23 km. (d) El dron está a 7,74 km de la línea entre las torres.</span></p>
-<div class="ck">\(\operatorname{sen}(90°)=1\). Por eso en (d) basta con multiplicar: \(h=a\cdot\operatorname{sen}(B)\).</div>
+<div class="ck">En la (d), \(a\cdot\operatorname{sen}(B)\) y \(b\cdot\operatorname{sen}(A)\) dan lo mismo: \(7{,}74\ \text{km}\).</div>
 </div>
       </div>
     </details>
