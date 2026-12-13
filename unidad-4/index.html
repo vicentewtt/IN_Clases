@@ -73,6 +73,21 @@ details[open] summary::before{transform:rotate(45deg)}
 footer{color:var(--mut);font-size:13px}
 @media(max-width:860px){.ih{grid-template-columns:auto minmax(0,1fr)}.meth{grid-column:1/-1}}
 @media(max-width:600px){.top .wrap{grid-template-columns:1fr}.big{font-size:84px}.ih{gap:16px}}
+
+/* MOBILE: phones and tablets */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+mjx-container{max-width:100%}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:4px 0}
+mjx-container:not([display="true"]){display:inline-block;overflow-x:auto;overflow-y:hidden}
+svg,img{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+pre,code{white-space:pre-wrap;word-break:break-word}
+@media (max-width:600px){
+  mjx-container{font-size:86%}
+  .band{padding-left:16px;padding-right:16px}
+  .done,summary,button{min-height:44px}
+}
+@media (max-width:380px){ mjx-container{font-size:78%} }
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},options:{ignoreHtmlClass:'tex2jax_ignore'},svg:{fontCache:'global',scale:1.3}};
